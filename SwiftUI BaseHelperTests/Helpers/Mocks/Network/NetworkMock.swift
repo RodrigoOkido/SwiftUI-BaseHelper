@@ -12,6 +12,10 @@ final class NetworkMock: CoreNetworkProtocol {
 
     var requestsCounter: Int
 
+    /// What the network answers. Set one of them before making a request.
+    var mockedResponse: (any Codable)?
+    var mockedError: NetworkRequestError?
+
     init(requestsCounter: Int = 0) {
         self.requestsCounter = requestsCounter
     }
@@ -23,16 +27,9 @@ final class NetworkMock: CoreNetworkProtocol {
                                    responseType: T.Type,
                                    errorType: E.Type) async -> RequestResponse<T, E> where T : Codable, Parameters : Encodable, E : Codable, E : Error {
 
-        requestsCounter += requestsCounter
-        let result: RequestResponse<T, E> = mockResult(response: (T.self as? Any as! T),
-                                                       error: (E.self as? Any as! E))
-        switch result {
-
-        case .success(_):
-            return .success(T.self as! T)
-        case .failure(_), .customError(_):
-            return .failure(E.self as! E as! NetworkRequestError)
-        }
+        requestsCounter += 1
+        return mockResult(response: mockedResponse as? T,
+                          error: mockedError as? E)
     }
     
     func request<Parameters, E>(endpoint: Endpoint,
@@ -41,15 +38,8 @@ final class NetworkMock: CoreNetworkProtocol {
                                 parameters: Parameters,
                                 errorType: E.Type) async -> RequestEmptyResponse<E> where Parameters : Encodable, E : Codable, E : Error {
        
-        requestsCounter += requestsCounter
-        let result: RequestEmptyResponse<E> = mockEmptyResult(error: (E.self as? Any as! E))
-
-        switch result {
-        case .success:
-            return .success
-        case .failure(_), .customError(_):
-            return .failure(E.self as! E as! NetworkRequestError)
-        }
+        requestsCounter += 1
+        return mockEmptyResult(error: mockedError as? E)
     }
     
     func request<T, E>(endpoint: Endpoint,
@@ -58,16 +48,9 @@ final class NetworkMock: CoreNetworkProtocol {
                        responseType: T.Type,
                        errorType: E.Type) async -> RequestResponse<T, E> where T : Codable, E : Codable, E : Error {
 
-        requestsCounter += requestsCounter
-        let result: RequestResponse<T, E> = mockResult(response: responseType as? T,
-                                                       error: errorType as? E)
-        switch result {
-
-        case .success(_):
-            return .success(T.self as! T)
-        case .failure(_), .customError(_):
-            return .failure(E.self as! E as! NetworkRequestError)
-        }
+        requestsCounter += 1
+        return mockResult(response: mockedResponse as? T,
+                          error: mockedError as? E)
     }
     
     func request<E>(endpoint: Endpoint,
@@ -75,15 +58,8 @@ final class NetworkMock: CoreNetworkProtocol {
                     interceptors: [RequestInterceptor],
                     errorType: E.Type) async -> RequestEmptyResponse<E> where E : Codable, E : Error {
 
-        requestsCounter += requestsCounter
-        let result: RequestEmptyResponse<E> = mockEmptyResult(error: (E.self as? Any as! E))
-
-        switch result {
-        case .success:
-            return .success
-        case .failure(_), .customError(_):
-            return .failure(E.self as! E as! NetworkRequestError)
-        }
+        requestsCounter += 1
+        return mockEmptyResult(error: mockedError as? E)
     }
 }
 

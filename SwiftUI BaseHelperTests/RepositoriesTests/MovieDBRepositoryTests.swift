@@ -17,46 +17,36 @@ struct MovieDBRepositoryTests {
         #expect(network.requestsCounter == 0)
     }
 
-    @Test("Test: Initialize SUT should not call network")
-    func test_init_WhenRepositoryStarts_ShouldHaveNoCalledMethodsAndRequestShouldFailSetFalse() {
-
-        let (_, repository) = makeSUT()
-        #expect(repository.calledMethods.isEmpty)
-        #expect(repository.requestShouldFail == false)
-    }
-
     @Test("Test: When calling getMovies() succeeds, should return movies list")
-    func test_getMovies_WhenAPICallIsSuccessful_ShouldReturnMoviesList() async {
-        
-        let (_, repository) = makeSUT()
-        let movie1 = TestMovieFactory.makeMovie(id: 870)
-        let movie2 = TestMovieFactory.makeMovie(id: 910)
+    func test_getMovies_WhenAPICallIsSuccessful_ShouldReturnMoviesList() async throws {
 
-        let result = await repository.getMovies()
-        switch result {
-        case .success(let moviesList):
-            #expect(moviesList[0].id == movie1.id)
-            #expect(moviesList[1].id == movie2.id)
-            #expect(repository.calledMethods == [.getMovies])
-        case .failure(_):
-            Issue.record("Request should succeed")
-        }
+        let (network, repository) = makeSUT()
+        network.mockedResponse = RemoteMovies(results: [TestMovieFactory.makeRemoteMovie(id: 870),
+                                                        TestMovieFactory.makeRemoteMovie(id: 910)])
+
+        let movies = try await repository.getMovies().get()
+
+        #expect(movies.map(\.id) == [870, 910])
+        #expect(network.requestsCounter == 1)
     }
 
-    @Test("Test: When calling getMovies() fails, should return error with reason")
-    func test_getMovies_WhenAPIFails_ShouldReturnErrorWithReason() async {
-        
-        let (_, repository) = makeSUT()
-        repository.requestShouldFail = true
+    @Test("Test: When calling getMovies() fails, should return error with reason",
+          arguments: [(404, RequestErrorType.notFound), (500, RequestErrorType.serverError)])
+    func test_getMovies_WhenAPIFails_ShouldReturnErrorWithReason(statusCode: Int,
+                                                                 errorType: RequestErrorType) async {
+
+        let (network, repository) = makeSUT()
+        network.mockedError = NetworkRequestError(statusCode: statusCode,
+                                                  error: "Test failed successfully")
 
         let result = await repository.getMovies()
         switch result {
         case .success(_):
             Issue.record("Request should fail")
         case .failure(let error):
-            #expect(error.errorType == .badRequest)
+            #expect(error.errorType == errorType)
             #expect(error.errorMessage == "Test failed successfully")
-            #expect(repository.calledMethods == [.getMovies])
+            #expect(network.requestsCounter == 1)
         }
     }
 }
@@ -64,9 +54,8 @@ struct MovieDBRepositoryTests {
 // MARK: - Helper methods
 extension MovieDBRepositoryTests {
 
-    func makeSUT() -> (NetworkMock, MockMovieDBRepository) {
+    func makeSUT() -> (NetworkMock, MovieDBRepository) {
         let network = NetworkMock()
-        let movieDBRepository: MockMovieDBRepository = MockMovieDBRepository(network: network)
-        return (network, movieDBRepository)
+        return (network, MovieDBRepository(network: network))
     }
 }
