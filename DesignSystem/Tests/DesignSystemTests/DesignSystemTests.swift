@@ -19,4 +19,20 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertNotNil(leading.body)
         XCTAssertNotNil(trailing.body)
     }
+
+    @MainActor
+    func test_progressBarView_whenParentChangesProgress_rendersNewValue() throws {
+        func progressBar(_ progress: CGFloat) -> some View {
+            ProgressBarView(progress: progress, style: .circular)
+                .frame(width: 100, height: 100)
+        }
+
+        // The same renderer keeps the view identity, as a parent updating its child does.
+        let renderer = ImageRenderer(content: progressBar(0.1))
+        let initial = try XCTUnwrap(renderer.uiImage?.pngData())
+        XCTAssertEqual(initial, try XCTUnwrap(renderer.uiImage?.pngData()))
+
+        renderer.content = progressBar(0.8)
+        XCTAssertNotEqual(initial, try XCTUnwrap(renderer.uiImage?.pngData()))
+    }
 }

@@ -48,12 +48,10 @@ public enum ProgressStyle {
 /// ```
 public struct ProgressBarView: View {
     
-    // MARK: - Property Wrappers
-    
-    /// Progress value of the progress bar
-    @State private var progress: CGFloat
-    
     // MARK: - Private Properties
+
+    /// Progress value of the progress bar
+    private let progress: CGFloat
 
     /// Style of the progress bar. If not defined, linear will be used.
     private var style: ProgressStyle
