@@ -4,6 +4,7 @@
 //
 //  Created by Rodrigo Okido on 13/05/25.
 //
+import Foundation
 import SwiftData
 
 class SwiftDataEventService {
@@ -25,20 +26,24 @@ class SwiftDataEventService {
     }
     
     // MARK: - Public Methods
-    func fetchEvents() -> [Event] {
+    func fetchEvents() throws -> [Event]  {
         do {
-            return try modelContext.fetch(FetchDescriptor<Event>())
+            return try modelContext.fetch(FetchDescriptor<Event>(sortBy: [SortDescriptor(\.date)]))
         } catch {
-            fatalError(error.localizedDescription)
+            throw RequestError(errorType: .undefined,
+                               errorMessage: "Not able to fetch events")
         }
     }
     
-    func addEvent(_ event: Event) {
+    func addEvent(_ event: Event) throws {
         modelContext.insert(event)
         do {
             try modelContext.save()
         } catch {
-            fatalError(error.localizedDescription)
+            // Otherwise the unsaved event would still be returned by the next fetch.
+            modelContext.rollback()
+            throw RequestError(errorType: .undefined,
+                               errorMessage: "Not able to add event")
         }
     }
 }

@@ -14,21 +14,34 @@ class SchedulerViewModel: BaseViewModel {
     private let dataSource: SwiftDataEventService
     
     // MARK: - Public Properties
-    var events: [Event]
+    var events: [Event] = []
         
     // MARK: - Initializer
     init(dataSource: SwiftDataEventService) {
         self.dataSource = dataSource
-        events = dataSource.fetchEvents()
     }
 }
 
 // MARK: - Public Methods
 extension SchedulerViewModel {
     
+    func loadEvents() {
+        viewState = .loading
+        do {
+            events = try dataSource.fetchEvents()
+            viewState = .loaded
+        } catch {
+            viewState = .error(error)
+        }
+    }
+    
     func addSampleEvent() {
         let event = Event(id: UUID(), name: "Sample Event", date: .now, eventDescription: "My description")
-        dataSource.addEvent(event)
-        events = dataSource.fetchEvents()
+        do {
+            try dataSource.addEvent(event)
+            loadEvents()
+        } catch {
+            viewState = .error(error)
+        }
     }
 }
