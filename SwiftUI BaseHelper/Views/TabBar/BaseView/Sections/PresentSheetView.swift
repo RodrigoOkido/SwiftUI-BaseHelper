@@ -59,7 +59,7 @@ struct PresentSheetView: View {
     }
     
     @ViewBuilder
-    private func sectionHeader(_ title: String) -> some View {
+    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
         Text(title)
             .font(.footnote)
             .fontWeight(.semibold)

@@ -9,10 +9,10 @@ import SwiftUI
 
 /// A single step in a step-based progress bar.
 public struct StepItem {
-    public let label: String
+    public let label: LocalizedStringKey
     public let color: Color
 
-    public init(label: String, color: Color) {
+    public init(label: LocalizedStringKey, color: Color) {
         self.label = label
         self.color = color
     }

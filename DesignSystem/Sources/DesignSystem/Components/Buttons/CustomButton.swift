@@ -22,7 +22,7 @@ public struct CustomButton: View {
     private let type: ButtonConfigurationStyle
     
     /// Title of the button.
-    private let title: String
+    private let title: LocalizedStringKey
     
     /// Defines where the title will be aligned within the button.
     /// Can be centered, left-aligned, or right-aligned.
@@ -51,7 +51,7 @@ public struct CustomButton: View {
     
     // MARK: - Initializer
     public init(type: ButtonConfigurationStyle = .regular,
-                title: String,
+                title: LocalizedStringKey,
                 alignment: ButtonContentPosition = .center,
                 leadingImage: Image? = nil,
                 trailingImage: Image? = nil,

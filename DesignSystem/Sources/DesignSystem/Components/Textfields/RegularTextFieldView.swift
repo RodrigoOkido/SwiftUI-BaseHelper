@@ -26,8 +26,8 @@ public struct RegularTextFieldView: CustomTextField, View {
 
     // MARK: - Public Properties
     public var style: TextfieldStyle
-    public var fieldName: String
-    public var placeholder: String
+    public var fieldName: LocalizedStringKey
+    public var placeholder: LocalizedStringKey
     public var leadingIcon: Image?
     public var trailingIcon: Image?
     public var focusedStatusAction: (Bool) -> Void
@@ -40,8 +40,8 @@ public struct RegularTextFieldView: CustomTextField, View {
     // MARK: - Initializer
     public init(
          style: TextfieldStyle,
-         fieldName: String,
-         placeholder: String,
+         fieldName: LocalizedStringKey,
+         placeholder: LocalizedStringKey,
          leadingIcon: Image? = nil,
          trailingIcon: Image? = nil,
          textContent: Binding<String>,

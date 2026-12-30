@@ -25,8 +25,8 @@ public struct PasswordTextFieldView: CustomTextField, View {
 
     // MARK: - Public Properties
     public var style: TextfieldStyle
-    public var fieldName: String
-    public var placeholder: String
+    public var fieldName: LocalizedStringKey
+    public var placeholder: LocalizedStringKey
     
     // MARK: - Computed Properties
     private var borderColor: Color {
@@ -36,8 +36,8 @@ public struct PasswordTextFieldView: CustomTextField, View {
     // MARK: - Initializer
     public init(
          style: TextfieldStyle,
-         fieldName: String,
-         placeholder: String,
+         fieldName: LocalizedStringKey,
+         placeholder: LocalizedStringKey,
          textContent: Binding<String>) {
         self.style = style
         self.fieldName = fieldName

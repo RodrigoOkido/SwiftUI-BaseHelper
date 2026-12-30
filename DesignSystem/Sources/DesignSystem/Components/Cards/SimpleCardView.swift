@@ -25,18 +25,18 @@ public struct SimpleCardView: View {
     private let headerImage: Image?
     
     /// Title of the card.
-    private let title: String
+    private let title: LocalizedStringKey
     
     /// Description of the card.
-    private let description: String
+    private let description: LocalizedStringKey
     
     /// Action of the card when clicking (Optional).
     private let action: (() -> Void)?
     
     // MARK: - Initializer
     public init(headerImage: Image? = nil,
-                title: String,
-                description: String,
+                title: LocalizedStringKey,
+                description: LocalizedStringKey,
                 action: (() -> Void)?
     ) {
         self.headerImage = headerImage

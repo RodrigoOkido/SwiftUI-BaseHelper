@@ -31,10 +31,10 @@ public protocol CustomTextField {
     var style: TextfieldStyle { get set }
 
     /// Textfield field name to indicate what the textfield is intended for.
-    var fieldName: String { get set }
+    var fieldName: LocalizedStringKey { get set }
     
     /// Textfield placeholder to hint what the textfield is intended for.
-    var placeholder: String { get set }
+    var placeholder: LocalizedStringKey { get set }
     
     /// Textfield indicator to tell when its being focused by the user.
     var isFocused: Bool { get set }

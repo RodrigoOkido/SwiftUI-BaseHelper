@@ -19,27 +19,26 @@ import SwiftUI
 public struct TextAreaFieldView: CustomTextField, View {
     
     // MARK: - Property Wrappers
-    @AppStorage("isDarkMode") private var isDarkMode = false
     @FocusState public var isFocused: Bool
     @Binding public var textContent: String
 
     // MARK: - Public Properties
     public var style: TextfieldStyle    
-    public var fieldName: String
-    public var placeholder: String
+    public var fieldName: LocalizedStringKey
+    public var placeholder: LocalizedStringKey
     
     // MARK: - Computed Properties
     
     /// Textfield border.
     private var borderColor: Color {
-        isFocused ? .orange : isDarkMode ? .white : .black
+        isFocused ? AppColor.borderSecondary.color : AppColor.borderPrimary.color
     }
     
     // MARK: - Initializer
     public init(
          style: TextfieldStyle = .bordered,
-         fieldName: String,
-         placeholder: String,
+         fieldName: LocalizedStringKey,
+         placeholder: LocalizedStringKey,
          textContent: Binding<String>) {
         self.style = style
         self.fieldName = fieldName

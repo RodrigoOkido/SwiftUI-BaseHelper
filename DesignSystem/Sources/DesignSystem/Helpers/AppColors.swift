@@ -64,7 +64,7 @@ public enum AppColor {
         case .textBlack: .black
         case .textWhite: .white
         case .textGray: .gray
-        case .borderPrimary: Color.adaptive(light: .white, dark: .black)
+        case .borderPrimary: Color.adaptive(light: .black, dark: .white)
         case .borderSecondary: .orange
         }
     }

@@ -36,7 +36,7 @@ public struct ExpandableCardView<Content: View>: View {
     private let icon: Image?
     
     /// Title of the card.
-    private let title: String
+    private let title: LocalizedStringKey
     
     /// Adds a background color to the card. The color is used to the border, and for the
     /// not expanded card background. Adding a cool style to the accordion.
@@ -47,7 +47,7 @@ public struct ExpandableCardView<Content: View>: View {
     
     // MARK: - Initializer
     public init(icon: Image? = nil,
-                title: String,
+                title: LocalizedStringKey,
                 backgroundColor: AppColor? = nil,
                 @ViewBuilder innerContent: @escaping () -> Content) {
         self.icon = icon
