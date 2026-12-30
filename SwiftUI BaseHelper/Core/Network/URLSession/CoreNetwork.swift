@@ -175,9 +175,7 @@ extension CoreNetwork {
             }
             return .success(typedResponse)
         case .failure(let error):
-            return .failure(NetworkRequestError(statusCode: response.statusCode,
-                                                error: error.localizedDescription,
-                                                isTokenError: response.statusCode == 401))
+            return .failure(makeRequestError(from: error, statusCode: response.statusCode))
         }
     }
 
@@ -194,9 +192,19 @@ extension CoreNetwork {
         case .success:
             return .success
         case .failure(let error):
-            return .failure(NetworkRequestError(statusCode: response.statusCode,
-                                                error: error.localizedDescription,
-                                                isTokenError: response.statusCode == 401))
+            return .failure(makeRequestError(from: error, statusCode: response.statusCode))
         }
+    }
+
+    /// Describes the failure by its HTTP status only, so it stays valid for any API.
+    private func makeRequestError(from error: Error, statusCode: Int) -> NetworkRequestError {
+        // A decoding failure happens on a 2xx response, so the status code would not describe it.
+        let message = error is DecodingError
+            ? "Could not read the server response"
+            : HTTPURLResponse.localizedString(forStatusCode: statusCode)
+
+        return NetworkRequestError(statusCode: statusCode,
+                                   error: message,
+                                   isTokenError: statusCode == 401)
     }
 }
