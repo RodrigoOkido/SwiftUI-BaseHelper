@@ -158,7 +158,7 @@ struct PickersAndTogglesView: View {
         Text(title)
             .font(.footnote)
             .fontWeight(.semibold)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(AppColor.textGray.color)
             .textCase(.uppercase)
     }
 }

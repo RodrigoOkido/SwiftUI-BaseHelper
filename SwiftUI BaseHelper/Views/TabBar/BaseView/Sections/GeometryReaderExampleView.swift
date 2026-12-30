@@ -154,7 +154,7 @@ private extension GeometryReaderExampleView {
 
                 Text("M83 · Hurry Up, We're Dreaming")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppColor.textGray.color)
                     .lineLimit(1)
             }
 
@@ -162,11 +162,11 @@ private extension GeometryReaderExampleView {
 
             Text("\(2 + (index % 4)):\(String(format: "%02d", 10 + (index * 7) % 50))")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppColor.textGray.color)
 
             Button { } label: {
                 Image(systemName: "ellipsis")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppColor.backgroundGray.color)
                     .padding(InsetSpacing.nano)
             }
         }

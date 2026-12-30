@@ -40,6 +40,7 @@ public enum AppColor {
     case textSecondary
     case textBlack
     case textWhite
+    case textGray
     
     public var color: Color {
         switch self {
@@ -62,6 +63,7 @@ public enum AppColor {
         case .textSecondary: Color.adaptive(light: .cyan, dark: .blue)
         case .textBlack: .black
         case .textWhite: .white
+        case .textGray: .gray
         case .borderPrimary: Color.adaptive(light: .white, dark: .black)
         case .borderSecondary: .orange
         }
