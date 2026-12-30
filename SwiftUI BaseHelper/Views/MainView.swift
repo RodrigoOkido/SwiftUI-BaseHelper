@@ -35,26 +35,21 @@ struct MainView: View {
     var body: some View {
         TabView {
             // Creates independent Navigation for each tab.
-            NavigationViewFactory.make(.home, router: componentsRouter)
-                .tabItem {
-                    Label("Components", systemImage: "rectangle.3.group.fill")
-                }
-            NavigationViewFactory.make(.movies, router: apiRouter)
-                .tabItem {
-                    Label("API", systemImage: "network")
-                }
-            NavigationViewFactory.make(.swiftData, router: swiftDataRouter)
-                .tabItem {
-                    Label("SwiftData", systemImage: "swiftdata")
-                }
-            NavigationViewFactory.make(.map, router: mapRouter)
-                .tabItem {
-                    Label("Map", systemImage: "map")
-                }
-            NavigationViewFactory.make(.settings(appLanguage: appLanguage), router: settingsRouter)
-                .tabItem {
-                    Label("Settings", systemImage: "gearshape.fill")
-                }
+            Tab("Components", systemImage: "rectangle.3.group.fill") {
+                NavigationViewFactory.make(.home, router: componentsRouter)
+            }
+            Tab("Movies", systemImage: "network") {
+                NavigationViewFactory.make(.movies, router: apiRouter)
+            }
+            Tab("Swift Data", systemImage: "swiftdata") {
+                NavigationViewFactory.make(.swiftData, router: swiftDataRouter)
+            }
+            Tab("Map", systemImage: "map") {
+                NavigationViewFactory.make(.map, router: mapRouter)
+            }
+            Tab("Settings", systemImage: "gearshape.fill") {
+                NavigationViewFactory.make(.settings(appLanguage: appLanguage), router: settingsRouter)
+            }
         }
         .environment(\.locale, .init(identifier: appLanguage.langCode))
         .environment(storeModel)
