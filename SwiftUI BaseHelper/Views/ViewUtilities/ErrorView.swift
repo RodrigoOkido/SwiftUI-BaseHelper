@@ -10,11 +10,11 @@ import DesignSystem
 struct ErrorView: View {
     
     private let errorMessage: String
-    private let actionLabel: String?
+    private let actionLabel: LocalizedStringKey?
     private let action: (() -> Void)?
     
     init(errorMessage: String,
-         actionLabel: String? = nil,
+         actionLabel: LocalizedStringKey? = nil,
          action: @escaping () -> Void = {}) {
         self.errorMessage = errorMessage
         self.actionLabel = actionLabel

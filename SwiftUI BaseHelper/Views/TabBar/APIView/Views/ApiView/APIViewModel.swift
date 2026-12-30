@@ -28,7 +28,14 @@ class APIViewModel: BaseViewModel {
 // MARK: - Public Methods
 extension APIViewModel {
     
-    func requestPopularMovies() async throws {
+    /// Retrieve popular movies when necessary.
+    func requestPopularMoviesIfNeeded() async {
+        if case .loaded = viewState { return }
+        await requestPopularMovies()
+    }
+    
+    /// Retrieve popular movies from TMDB API.
+    func requestPopularMovies() async {
         viewState = .loading
         let response = await movieDBService.getMovies()
         

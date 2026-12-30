@@ -12,7 +12,7 @@ import SwiftData
 enum MovieTabMenu: CaseIterable {
     case movieList, favoriteMovies
     
-    var label: String {
+    var label: LocalizedStringKey {
         switch self {
         case .movieList: "Movies"
         case .favoriteMovies: "Favorites"
@@ -53,9 +53,10 @@ struct APIView: View {
                 contentView
             case .error(let error):
                 ErrorView(errorMessage: viewModel.getRequestErrorMessage(from: error),
+                          actionLabel: "Try again",
                           action: {
                     Task {
-                       try await viewModel.requestPopularMovies()
+                       await viewModel.requestPopularMovies()
                     }
                 })
             }
@@ -63,7 +64,7 @@ struct APIView: View {
         .navigationTitle("Popular Movies")
         .navigationBarTitleDisplayMode(.large)
         .task {
-            try? await viewModel.requestPopularMovies()
+            await viewModel.requestPopularMoviesIfNeeded()
         }
     }
     
@@ -143,6 +144,9 @@ struct APIView: View {
             .onAppear {
                 favMovies = favoriteMovies
             }
+        }
+        .refreshable {
+            await viewModel.requestPopularMovies()
         }
     }
 }
