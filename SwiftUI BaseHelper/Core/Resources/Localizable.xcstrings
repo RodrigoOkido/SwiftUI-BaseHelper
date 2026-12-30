@@ -256,6 +256,16 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
     "Card" : {
       "localizations" : {
         "pt-BR" : {

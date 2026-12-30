@@ -47,13 +47,13 @@ struct MapView: View {
                 .opacity(OpacityLevel.opaque)
             }
         }
-        .alert(isPresented: $viewModel.isLocationDenied) {
-            Alert(title: Text("Localization Denied"),
-                  message: Text("Please enable localizations permission in App Settings to track your current location."),
-                  dismissButton: .default(Text("Go to settings"),
-                                          action: {
+        .alert("Localization Denied", isPresented: $viewModel.isLocationDenied) {
+            Button("Go to settings") {
                 UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
-            }))
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Please enable localizations permission in App Settings to track your current location.")
         }
     }
 }
