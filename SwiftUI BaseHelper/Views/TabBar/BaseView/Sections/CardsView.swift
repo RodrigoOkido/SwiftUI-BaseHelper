@@ -27,22 +27,22 @@ struct CardsView: View {
                 
                 ExpandableCardView(title: "Expandable Card") {
                     Text("This is the hidden content that appears when the card is expanded. You can put any information here that you want to show when the user taps on the card.")
-                        .foregroundStyle(.black)
+                        .foregroundStyle(AppColor.textBlack.color)
                         .padding()
                 }
                 
-                ExpandableCardView(title: "Expandable Card", backgroundColor: .blue) {
+                ExpandableCardView(title: "Expandable Card", backgroundColor: .backgroundBlue) {
                     VStack {
                         Text("This is the hidden content that appears when the card is expanded. You can put any information here that you want to show when the user taps on the card.")
-                            .foregroundStyle(.black)
+                            .foregroundStyle(AppColor.textBlack.color)
                             .padding()
                     }
                 }
                 
-                ExpandableCardView(title: "Expandable Card", backgroundColor: .gray) {
+                ExpandableCardView(title: "Expandable Card", backgroundColor: .backgroundGray) {
                     VStack {
                         Text("This is the hidden content that appears when the card is expanded. You can put any information here that you want to show when the user taps on the card.")
-                            .foregroundStyle(.black)
+                            .foregroundStyle(AppColor.textBlack.color)
                             .padding()
                     }
                 }

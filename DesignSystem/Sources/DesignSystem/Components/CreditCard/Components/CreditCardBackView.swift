@@ -62,14 +62,14 @@ struct CreditCardBackView: View {
                     VStack(spacing: StackSpacing.nano) {
                         Text("CVV")
                             .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.white.opacity(OpacityLevel.medium))
+                            .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.medium))
                         ZStack {
                             RoundedRectangle(cornerRadius: CornerRadius.xxs)
                                 .fill(.white.opacity(0.12))
                                 .frame(width: 54, height: 36)
                             Text(cvvValue)
                                 .font(.system(size: 16, weight: .bold))
-                                .foregroundStyle(.white.opacity(OpacityLevel.opaque))
+                                .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.opaque))
                         }
                     }
                 }
@@ -81,7 +81,7 @@ struct CreditCardBackView: View {
                     Spacer()
                     Text("SWIFT BANK")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(OpacityLevel.semiTransparent))
+                        .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.semiTransparent))
                         .tracking(3)
                 }
                 .padding(.horizontal, InsetSpacing.xl)

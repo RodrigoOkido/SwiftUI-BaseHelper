@@ -68,16 +68,16 @@ private extension ChatbotView {
                         .resizable()
                         .scaledToFit()
                         .frame(width: IconSize.xxs, height: IconSize.xxs)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppColor.backgroundWhite.color)
                         .padding(InsetSpacing.xs)
-                        .background(Circle().fill(.blue))
+                        .background(Circle().fill(AppColor.backgroundBlue.color))
                 }
                 .accessibilityLabel("Send message")
                 Spacer()
             }
         }
         .padding(.horizontal, InsetSpacing.md)
-        .background(.gray)
+        .background(AppColor.backgroundGray.color)
         .frame(height: 30)
     }
 }
@@ -106,13 +106,13 @@ struct ChatMessage: Identifiable {
     let id = UUID()
     let text: String
     let alignment: MessageBubbleAlignment
-    let backgroundColor: Color
+    let backgroundColor: AppColor
 }
 
 extension ChatMessage {
 
-    static let sentColor: Color = .blue
-    static let receivedColor: Color = .gray.opacity(OpacityLevel.transparent)
+    static let sentColor: AppColor = .backgroundBlue
+    static let receivedColor: AppColor = .backgroundGray
 
     static let mockConversation: [ChatMessage] = [
         ChatMessage(text: "Hey! Are we still on for lunch?",

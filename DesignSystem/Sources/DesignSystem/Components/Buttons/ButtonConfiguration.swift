@@ -18,20 +18,20 @@ public enum ButtonConfigurationStyle {
     }
     var backgroundColor: Color {
         switch self {
-        case .regular: .orange
-        case .success: .green
-        case .warning: .yellow
-        case .danger: .red
+        case .regular: AppColor.buttonBackgroundPrimary.color
+        case .success: AppColor.buttonBackgroundSuccess.color
+        case .warning: AppColor.buttonBackgroundWarning.color
+        case .danger: AppColor.buttonBackgroundDanger.color
         }
     }
     var iconColor: Color {
         switch self {
-        case .regular: .white
-        default: .clear
+        case .regular: AppColor.backgroundWhite.color
+        default: AppColor.backgroundClear.color
         }
     }
     var textColor: Color {
-        return .adaptive(light: .black, dark: .white)
+        return AppColor.textPrimary.color
     }
 }
 

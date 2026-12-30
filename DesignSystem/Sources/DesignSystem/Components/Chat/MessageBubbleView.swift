@@ -31,27 +31,22 @@ public struct MessageBubbleView: View {
     private let text: String
 
     /// Background color of the bubble.
-    private let backgroundColor: Color
+    private let backgroundColor: AppColor
 
     /// Which side of the row the bubble sits on (received vs sent).
     private let alignment: MessageBubbleAlignment
 
     /// Text color override (Optional). Defaults to an adaptive black/white.
-    private let textColor: Color?
+    private let textColor: AppColor?
 
     /// Maximum width of the bubble before text wraps (Optional). `nil` for unconstrained.
     private let maxWidth: CGFloat?
 
-    // MARK: - Computed Properties
-    private var resolvedTextColor: Color {
-        textColor ?? .adaptive(light: .black, dark: .white)
-    }
-
     // MARK: - Initializer
     public init(text: String,
-                backgroundColor: Color,
+                backgroundColor: AppColor,
                 alignment: MessageBubbleAlignment = .trailing,
-                textColor: Color? = nil,
+                textColor: AppColor? = nil,
                 maxWidth: CGFloat? = WidthSize.xxl) {
         self.text = text
         self.backgroundColor = backgroundColor
@@ -67,10 +62,10 @@ public struct MessageBubbleView: View {
                 Spacer(minLength: StackSpacing.xxl)
             }
             Text(text)
-                .foregroundStyle(resolvedTextColor)
+                .foregroundStyle(textColor?.color ?? AppColor.textPrimary.color)
                 .padding(.horizontal, InsetSpacing.md)
                 .padding(.vertical, InsetSpacing.xs)
-                .background(backgroundColor)
+                .background(backgroundColor.color.opacity(OpacityLevel.transparent))
                 .clipShape(RoundedRectangle(cornerRadius: CornerRadius.lg))
                 .frame(maxWidth: maxWidth, alignment: alignment == .leading ? .leading : .trailing)
                 .accessibilityElement(children: .ignore)
@@ -87,21 +82,21 @@ public struct MessageBubbleView: View {
 #Preview("MessageBubble") {
     VStack(spacing: StackSpacing.xxs) {
         MessageBubbleView(text: "Hey! Are we still on for lunch?",
-                           backgroundColor: .gray.opacity(OpacityLevel.transparent),
+                          backgroundColor: .backgroundGray,
                            alignment: .leading)
         MessageBubbleView(text: "Yes, 12:30 works great.",
-                           backgroundColor: .blue,
+                           backgroundColor: .backgroundBlue,
                            alignment: .trailing)
         MessageBubbleView(text: "Perfect, see you there!",
-                           backgroundColor: .gray.opacity(OpacityLevel.transparent),
-                           alignment: .leading)
+                          backgroundColor: .backgroundGray,
+                          alignment: .leading)
         MessageBubbleView(text: "This is a longer message to demonstrate how the bubble wraps text once it reaches the configured maximum width instead of stretching all the way across the screen.",
-                           backgroundColor: .green,
+                           backgroundColor: .backgroundGreen,
                            alignment: .trailing)
         MessageBubbleView(text: "Custom text color example.",
-                           backgroundColor: .yellow,
+                           backgroundColor: .backgroundYellow,
                            alignment: .trailing,
-                           textColor: .black)
+                           textColor: .textBlack)
     }
     .padding()
 }

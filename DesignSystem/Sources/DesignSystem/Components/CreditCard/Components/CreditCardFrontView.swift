@@ -74,7 +74,7 @@ struct CreditCardFrontView: View {
                 Spacer()
                 Text(accountNumberValue)
                     .font(.system(size: 17, weight: .medium, design: .monospaced))
-                    .foregroundStyle(.white.opacity(OpacityLevel.almostSolid))
+                    .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.almostSolid))
                     .tracking(2)
 
                 Spacer().frame(height: 18)
@@ -83,10 +83,10 @@ struct CreditCardFrontView: View {
                     VStack(alignment: .leading, spacing: StackSpacing.nano) {
                         Text("CARD HOLDER")
                             .font(.system(size: 9, weight: .medium))
-                            .foregroundStyle(.white.opacity(OpacityLevel.medium))
+                            .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.medium))
                         Text(accountHolderValue)
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white.opacity(OpacityLevel.almostSolid))
+                            .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.almostSolid))
                     }
 
                     Spacer()
@@ -94,10 +94,10 @@ struct CreditCardFrontView: View {
                     VStack(alignment: .trailing, spacing: 3) {
                         Text("EXPIRES")
                             .font(.system(size: 9, weight: .medium))
-                            .foregroundStyle(.white.opacity(OpacityLevel.medium))
+                            .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.medium))
                         Text(expirationDateValue)
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white.opacity(OpacityLevel.almostSolid))
+                            .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.almostSolid))
                     }
                 }
             }

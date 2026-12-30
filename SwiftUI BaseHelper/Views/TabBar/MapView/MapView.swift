@@ -52,7 +52,7 @@ struct MapView: View {
                         .foregroundColor(.white)
                 }
                 .padding(InsetSpacing.quark)
-                .background(.black)
+                .background(AppColor.backgroundBlack.color)
                 .opacity(OpacityLevel.opaque)
             }
         }

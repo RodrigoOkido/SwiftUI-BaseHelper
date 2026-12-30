@@ -71,7 +71,7 @@ struct IndicatorStepsBar: View {
             if isCompleted {
                 Image(systemName: "checkmark")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppColor.backgroundWhite.color)
             } else {
                 Text("\(index + 1)")
                     .font(.system(size: 11, weight: isActive ? .semibold : .regular))

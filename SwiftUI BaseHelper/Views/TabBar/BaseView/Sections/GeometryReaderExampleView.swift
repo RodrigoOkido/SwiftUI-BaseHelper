@@ -69,7 +69,7 @@ private extension GeometryReaderExampleView {
                 .resizable()
                 .scaledToFit()
                 .frame(width: IconSize.huge)
-                .foregroundStyle(.white.opacity(OpacityLevel.transparent))
+                .foregroundStyle(AppColor.backgroundWhite.color.opacity(OpacityLevel.transparent))
                 .offset(x: 60, y: -20)
                 .opacity(1 - headerProgress)
 
@@ -82,17 +82,17 @@ private extension GeometryReaderExampleView {
             VStack(alignment: .leading, spacing: StackSpacing.quark) {
                 Text("Now Playing")
                     .font(.caption)
-                    .foregroundStyle(.white.opacity(OpacityLevel.opaque))
+                    .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.opaque))
                     .opacity(max(0, 1 - headerProgress * 2.5))
 
                 Text("Midnight City")
                     .font(.title2.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppColor.textWhite.color)
                     .lineLimit(1)
 
                 Text("M83 · Hurry Up, We're Dreaming")
                     .font(.subheadline)
-                    .foregroundStyle(.white.opacity(OpacityLevel.opaque))
+                    .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.opaque))
                     .opacity(max(0, 1 - headerProgress * 2.5))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,7 +143,7 @@ private extension GeometryReaderExampleView {
                 .frame(width: HeightSize.xl, height: HeightSize.xl)
                 .overlay {
                     Image(systemName: "music.note")
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppColor.backgroundWhite.color)
                         .font(.body)
                 }
 

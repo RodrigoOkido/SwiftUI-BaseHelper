@@ -31,7 +31,7 @@ public struct SimpleTextFieldView: CustomTextField, View {
     
     // MARK: - Computed Properties
     private var borderColor: Color {
-        isFocused ? .orange : isDarkMode ? .white : .black
+        isFocused ? AppColor.borderSecondary.color : AppColor.borderPrimary.color
     }
     
     // MARK: - Initializer

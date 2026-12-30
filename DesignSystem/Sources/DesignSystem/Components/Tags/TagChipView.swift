@@ -35,13 +35,13 @@ public struct TagChipView: View {
 
     // MARK: - Private Properties
     private let label: String
-    private let color: Color
+    private let color: AppColor
     private let icon: String?
     private let style: TagChipStyle
 
     // MARK: - Initializer
     public init(label: String,
-                color: Color,
+                color: AppColor,
                 icon: String? = nil,
                 style: TagChipStyle = .pillFilled) {
         self.label = label
@@ -62,12 +62,12 @@ public struct TagChipView: View {
                 .font(.caption2)
                 .bold()
         }
-        .foregroundStyle(color)
+        .foregroundStyle(color.color)
         .padding(.horizontal, InsetSpacing.nano)
         .padding(.vertical, StackSpacing.quark)
         .background(background)
         .accessibilityLabel("Tag Chip")
-        .accessibilityValue("\(label) tag with color \(color.description)")
+        .accessibilityValue("\(label) tag with color \(color.color.description)")
     }
 
     @ViewBuilder
@@ -75,16 +75,16 @@ public struct TagChipView: View {
         switch style {
         case .pillFilled:
             Capsule()
-                .fill(color.opacity(OpacityLevel.transparent))
+                .fill(color.color.opacity(OpacityLevel.transparent))
         case .pillOutlined:
             Capsule()
-                .stroke(color, lineWidth: BorderWidth.thin)
+                .stroke(color.color, lineWidth: BorderWidth.thin)
         case .squareFilled:
             RoundedRectangle(cornerRadius: CornerRadius.quark)
-                .fill(color.opacity(OpacityLevel.transparent))
+                .fill(color.color.opacity(OpacityLevel.transparent))
         case .squareOutlined:
             RoundedRectangle(cornerRadius: CornerRadius.quark)
-                .stroke(color, lineWidth: BorderWidth.thin)
+                .stroke(color.color, lineWidth: BorderWidth.thin)
         }
     }
 }
@@ -95,34 +95,34 @@ public struct TagChipView: View {
     VStack(spacing: StackSpacing.xs) {
         // Pill
         HStack {
-            TagChipView(label: "Swift", color: .orange, icon: "swift")
-            TagChipView(label: "Design", color: .purple, icon: "pencil.and.ruler.fill")
-            TagChipView(label: "Done", color: .green, icon: "checkmark")
-            TagChipView(label: "Archived", color: .gray)
+            TagChipView(label: "Swift", color: .backgroundOrange, icon: "swift")
+            TagChipView(label: "Design", color: .backgroundPurple, icon: "pencil.and.ruler.fill")
+            TagChipView(label: "Done", color: .backgroundGreen, icon: "checkmark")
+            TagChipView(label: "Archived", color: .backgroundGray)
         }
 
         // Pill outlined
         HStack {
-            TagChipView(label: "Swift", color: .orange, icon: "swift", style: .pillOutlined)
-            TagChipView(label: "Design", color: .purple, icon: "pencil.and.ruler.fill", style: .pillOutlined)
-            TagChipView(label: "Done", color: .green, icon: "checkmark", style: .pillOutlined)
-            TagChipView(label: "Archived", color: .gray, style: .pillOutlined)
+            TagChipView(label: "Swift", color: .backgroundOrange, icon: "swift", style: .pillOutlined)
+            TagChipView(label: "Design", color: .backgroundPurple, icon: "pencil.and.ruler.fill", style: .pillOutlined)
+            TagChipView(label: "Done", color: .backgroundGreen, icon: "checkmark", style: .pillOutlined)
+            TagChipView(label: "Archived", color: .backgroundGray, style: .pillOutlined)
         }
 
         // Square filled
         HStack {
-            TagChipView(label: "Swift", color: .orange, icon: "swift", style: .squareFilled)
-            TagChipView(label: "Design", color: .purple, icon: "pencil.and.ruler.fill", style: .squareFilled)
-            TagChipView(label: "Done", color: .green, icon: "checkmark", style: .squareFilled)
-            TagChipView(label: "Archived", color: .gray, style: .squareFilled)
+            TagChipView(label: "Swift", color: .backgroundOrange, icon: "swift", style: .squareFilled)
+            TagChipView(label: "Design", color: .backgroundPurple, icon: "pencil.and.ruler.fill", style: .squareFilled)
+            TagChipView(label: "Done", color: .backgroundGreen, icon: "checkmark", style: .squareFilled)
+            TagChipView(label: "Archived", color: .backgroundGray, style: .squareFilled)
         }
 
         // Square outlined
         HStack {
-            TagChipView(label: "Swift", color: .orange, icon: "swift", style: .squareOutlined)
-            TagChipView(label: "Design", color: .purple, icon: "pencil.and.ruler.fill", style: .squareOutlined)
-            TagChipView(label: "Done", color: .green, icon: "checkmark", style: .squareOutlined)
-            TagChipView(label: "Archived", color: .gray, style: .squareOutlined)
+            TagChipView(label: "Swift", color: .backgroundOrange, icon: "swift", style: .squareOutlined)
+            TagChipView(label: "Design", color: .backgroundPurple, icon: "pencil.and.ruler.fill", style: .squareOutlined)
+            TagChipView(label: "Done", color: .backgroundGreen, icon: "checkmark", style: .squareOutlined)
+            TagChipView(label: "Archived", color: .backgroundGray, style: .squareOutlined)
         }
     }
     .padding()

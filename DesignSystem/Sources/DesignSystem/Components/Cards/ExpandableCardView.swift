@@ -40,7 +40,7 @@ public struct ExpandableCardView<Content: View>: View {
     
     /// Adds a background color to the card. The color is used to the border, and for the
     /// not expanded card background. Adding a cool style to the accordion.
-    private let backgroundColor: Color?
+    private let backgroundColor: AppColor?
     
     /// Content of the expandable card. It expects a View to provide flexibility to the expandable content.
     private let innerContent: () -> Content
@@ -48,7 +48,7 @@ public struct ExpandableCardView<Content: View>: View {
     // MARK: - Initializer
     public init(icon: Image? = nil,
                 title: String,
-                backgroundColor: Color? = nil,
+                backgroundColor: AppColor? = nil,
                 @ViewBuilder innerContent: @escaping () -> Content) {
         self.icon = icon
         self.title = title
@@ -64,26 +64,26 @@ public struct ExpandableCardView<Content: View>: View {
                     icon
                         .resizable()
                         .frame(width: IconSize.xxs, height: IconSize.xxs)
-                        .foregroundStyle(.black)
+                        .foregroundStyle(AppColor.textBlack.color)
                         .accessibilityLabel("Card icon")
                         .accessibilityAddTraits(.isImage)
                 }
                 Text(title)
                     .font(.headline)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(AppColor.textBlack.color)
                     .accessibilityLabel(title)
                     .accessibilityValue(title)
                     .accessibilityAddTraits(.isStaticText)
                 Spacer()
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                    .foregroundStyle(.black)
+                    .foregroundStyle(AppColor.backgroundBlack.color)
                     .accessibilityLabel("Expands or Collapse icon")
                     .accessibilityValue(isExpanded ? "Expanded icon" : "Collapsed icon")
                     .accessibilityAddTraits(.isImage)
 
             }
             .padding()
-            .background(backgroundColor?.mix(with: .white, by: 0.75) ?? .white)
+            .background(backgroundColor?.color.mix(with: .white, by: 0.75) ?? AppColor.backgroundWhite.color)
             .onTapGesture {
                 withAnimation {
                     isExpanded.toggle()
@@ -96,18 +96,18 @@ public struct ExpandableCardView<Content: View>: View {
                 VStack(spacing: 0) {
                     if let backgroundColor {
                         Divider()
-                            .background(backgroundColor)
+                            .background(backgroundColor.color)
                     }
                     innerContent()
                         .transition(.opacity)
                 }
             }
         }
-        .background(Color.white)
+        .background(AppColor.backgroundWhite.color)
         .cornerRadius(CornerRadius.sm)
         .overlay(
             RoundedRectangle(cornerRadius: CornerRadius.sm)
-                .stroke(backgroundColor ?? .clear, lineWidth: 1)
+                .stroke(backgroundColor?.color ?? AppColor.backgroundClear.color, lineWidth: 1)
         )
         .shadow(radius: 5)
     }
@@ -119,7 +119,7 @@ public struct ExpandableCardView<Content: View>: View {
     ) {
         VStack {
             Text("This is the hidden content that appears when the card is expanded. You can put any information here that you want to show when the user taps on the card.")
-                .foregroundStyle(.black)
+                .foregroundStyle(AppColor.textBlack.color)
                 .padding()
         }
     }
@@ -127,11 +127,11 @@ public struct ExpandableCardView<Content: View>: View {
     ExpandableCardView(
         icon: Image(systemName: "globe"),
         title: "Expandable Card",
-        backgroundColor: .red
+        backgroundColor: AppColor.backgroundBlue
     ) {
         VStack {
             Text("This is the hidden content that appears when the card is expanded. You can put any information here that you want to show when the user taps on the card.")
-                .foregroundStyle(.black)
+                .foregroundStyle(AppColor.textBlack.color)
                 .padding()
         }
     }

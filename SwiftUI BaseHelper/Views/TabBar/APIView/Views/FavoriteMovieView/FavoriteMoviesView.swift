@@ -32,7 +32,7 @@ struct FavoriteMoviesView: View {
                     TextField("Movie name",
                               text: $searchText)
                         .padding(InsetSpacing.quark)
-                        .background(.gray)
+                        .background(AppColor.backgroundGray.color)
                         .cornerRadius(CornerRadius.nano)
                 }
                 .padding()

@@ -5,6 +5,7 @@
 //  Created by Rodrigo Okido on 13/05/25.
 //
 import SwiftUI
+import DesignSystem
 import SwiftData
 
 struct SchedulerView: View {
@@ -35,7 +36,7 @@ struct SchedulerView: View {
             }
             .frame(maxWidth: .infinity)
             .padding()
-            .background(Color.green)
+            .background(AppColor.backgroundBlue.color)
             .cornerRadius(8)
         }
         .navigationTitle("Scheduler View")

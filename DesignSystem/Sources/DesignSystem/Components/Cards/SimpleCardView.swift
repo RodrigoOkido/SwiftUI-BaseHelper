@@ -62,19 +62,19 @@ public struct SimpleCardView: View {
                 Text(title)
                     .font(.title2)
                     .bold()
-                    .foregroundStyle(.black)
+                    .foregroundStyle(AppColor.textBlack.color)
                     .accessibilityLabel(title)
                     .accessibilityValue(title)
                     .accessibilityAddTraits(.isStaticText)
                 Text(description)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(AppColor.textBlack.color)
                     .accessibilityLabel(description)
                     .accessibilityValue(description)
                     .accessibilityAddTraits(.isStaticText)
             }
             .padding()
         }
-        .background(.white)
+        .background(AppColor.backgroundWhite.color)
         .cornerRadius(CornerRadius.sm)
         .shadow(color: .black.opacity(OpacityLevel.transparent), radius: 2, y: 2)
         .onTapGesture {

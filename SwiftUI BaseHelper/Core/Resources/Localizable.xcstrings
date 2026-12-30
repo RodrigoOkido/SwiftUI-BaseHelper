@@ -110,6 +110,7 @@
       }
     },
     "API" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -679,6 +680,9 @@
         }
       }
     },
+    "Movies" : {
+
+    },
     "My Store" : {
       "localizations" : {
         "pt-BR" : {
@@ -939,7 +943,11 @@
         }
       }
     },
+    "Swift Data" : {
+
+    },
     "SwiftData" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

@@ -34,7 +34,7 @@ struct ArrowStepsBar: View {
                     Text(item.label)
                         .font(.headline)
                         .fontWeight(.semibold)
-                        .foregroundStyle(isFuture ? .white.opacity(0.5) : .white)
+                        .foregroundStyle(isFuture ? AppColor.textWhite.color.opacity(0.5) : AppColor.textWhite.color)
                         .shadow(color: .black.opacity(0.18), radius: 1, x: 0, y: 1)
                         .padding(.leading, arrowDepth + 6)
                         .padding(.trailing, arrowDepth + 4)
