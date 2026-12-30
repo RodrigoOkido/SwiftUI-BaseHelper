@@ -88,7 +88,8 @@ struct CreditCardBackView: View {
                 .padding(.bottom, InsetSpacing.lg)
             }
         }
-        .frame(width: 340, height: 210)
+        .aspectRatio(CreditCardLayout.aspectRatio, contentMode: .fit)
+        .frame(maxWidth: CreditCardLayout.maxWidth)
         .shadow(color: .black.opacity(OpacityLevel.semiTransparent), radius: 24, y: 12)
     }
 }

@@ -76,6 +76,8 @@ struct CreditCardFrontView: View {
                     .font(.system(size: 17, weight: .medium, design: .monospaced))
                     .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.almostSolid))
                     .tracking(2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
 
                 Spacer().frame(height: 18)
 
@@ -103,8 +105,8 @@ struct CreditCardFrontView: View {
             }
             .padding(InsetSpacing.xl)
         }
-        .frame(width: 340, height: 210)
-        .aspectRatio(contentMode: .fit)
+        .aspectRatio(CreditCardLayout.aspectRatio, contentMode: .fit)
+        .frame(maxWidth: CreditCardLayout.maxWidth)
         .shadow(color: .black.opacity(OpacityLevel.semiTransparent), radius: 24, y: 12)
     }
 }

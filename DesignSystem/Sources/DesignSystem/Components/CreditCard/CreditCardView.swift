@@ -58,6 +58,13 @@ public struct CreditCardView: View {
     }
 }
 
+/// Shared by both faces so they always match while flipping. The card shrinks on
+/// narrow screens, keeping its proportions.
+enum CreditCardLayout {
+    static let maxWidth: CGFloat = 340
+    static let aspectRatio: CGFloat = 340 / 210
+}
+
 #Preview {
     CreditCardView(flipped: .constant(false),
                    accountNumber: .constant("1234 5678 9012 3456"),
