@@ -8,6 +8,14 @@
 import SwiftUI
 import DesignSystem
 
+private enum MainTab {
+    case components
+    case movies
+    case swiftData
+    case map
+    case settings
+}
+
 struct MainView: View {
     
     // MARK: - Property Wrappers
@@ -23,6 +31,7 @@ struct MainView: View {
     private let settingsRouter: Router<DestinationView> = Router<DestinationView>()
     
     @State private var storeModel = StoreModel()
+    @State private var selectedTab: MainTab = .components
 
     // MARK: - Initializer
     init(appDependencies: AppDependencies = AppDependencies()) {
@@ -33,24 +42,25 @@ struct MainView: View {
 
     // MARK: - Content
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             // Creates independent Navigation for each tab.
-            Tab("Components", systemImage: "rectangle.3.group.fill") {
+            Tab("Components", systemImage: "rectangle.3.group.fill", value: .components) {
                 NavigationViewFactory.make(.home, router: componentsRouter)
             }
-            Tab("Movies", systemImage: "network") {
+            Tab("Movies", systemImage: "network", value: .movies) {
                 NavigationViewFactory.make(.movies, router: apiRouter)
             }
-            Tab("Swift Data", systemImage: "swiftdata") {
+            Tab("Swift Data", systemImage: "swiftdata", value: .swiftData) {
                 NavigationViewFactory.make(.swiftData, router: swiftDataRouter)
             }
-            Tab("Map", systemImage: "map") {
+            Tab("Map", systemImage: "map", value: .map) {
                 NavigationViewFactory.make(.map, router: mapRouter)
             }
-            Tab("Settings", systemImage: "gearshape.fill") {
+            Tab("Settings", systemImage: "gearshape.fill", value: .settings) {
                 NavigationViewFactory.make(.settings(appLanguage: appLanguage), router: settingsRouter)
             }
         }
+        .id(appLanguage)
         .environment(\.locale, .init(identifier: appLanguage.langCode))
         .environment(storeModel)
         .preferredColorScheme(isDarkMode ? .dark : .light)
