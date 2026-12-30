@@ -45,17 +45,20 @@ public class Router<View: Hashable> {
     }
 
     public func present(view: View, detents: Set<PresentationDetent> = [.large]) {
+        bottomSheetPath = NavigationPath()
         isDynamicSheetHeight = false
         presentationDetents = detents
         presentedView = view
     }
 
     public func presentWithDynamicHeight(view: View) {
+        bottomSheetPath = NavigationPath()
         isDynamicSheetHeight = true
         presentedView = view
     }
 
     public func presentFullScreen(view: View) {
+        bottomSheetPath = NavigationPath()
         coveredView = view
     }
 
@@ -69,7 +72,14 @@ public class Router<View: Hashable> {
     }
 
     public func pop() {
-        isPresentingOverlay ? bottomSheetPath.removeLast() : path.removeLast()
+        // `removeLast()` crashes when the path is empty.
+        if isPresentingOverlay {
+            guard !bottomSheetPath.isEmpty else { return }
+            bottomSheetPath.removeLast()
+        } else {
+            guard !path.isEmpty else { return }
+            path.removeLast()
+        }
     }
 
     public func popToRoot() {
