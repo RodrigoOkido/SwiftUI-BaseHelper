@@ -6,19 +6,23 @@
 //
 
 import Foundation
+import SwiftUI
 import MapKit
 import CoreLocation
 
 @Observable
 class MapViewModel: BaseViewModel {
     
+    // MARK: - Private Properties
+    private let locationManager: CLLocationManager
+    
     // MARK: - Public Properties
-    var isUserLocalizationAllowed: Bool
-    var region: MKCoordinateRegion
-    var locationManager: CLLocationManager
+    var isLocationDenied: Bool
+    var isTrackingUser: Bool
+    var position: MapCameraPosition
     
     // MARK: - Computed Properties
-    var defaultMapLocation: MKCoordinateRegion {
+    static var defaultMapLocation: MKCoordinateRegion {
         MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 51.5,
                                                           longitude: -0.12),
                            span: MKCoordinateSpan(latitudeDelta: 0.2,
@@ -26,60 +30,47 @@ class MapViewModel: BaseViewModel {
     }
     
     // MARK: - Initializer
-    init(permissionDenied: Bool = false,
-         region: MKCoordinateRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 51.5,
-                                                                                        longitude: -0.12),
-                                                         span: MKCoordinateSpan(latitudeDelta: 0.2,
-                                                                                longitudeDelta: 0.2)),
+    init(isLocationDenied: Bool = false,
+         isTrackingUser: Bool = false,
          locationManager: CLLocationManager = CLLocationManager()) {
-        self.isUserLocalizationAllowed = permissionDenied
-        self.region = region
+        self.isLocationDenied = isLocationDenied
+        self.isTrackingUser = isTrackingUser
+        self.position = .region(Self.defaultMapLocation)
         self.locationManager = locationManager
-    }
-    
-    // MARK: - Setup
-    private func setupLocationManager() {
+        super.init()
+        // Must be set before asking for permission, otherwise the answer is never received.
         locationManager.delegate = self
-        locationManager.startUpdatingLocation()
-        locationManager.desiredAccuracy = kCLLocationAccuracyBest
-        locationManager.distanceFilter = 5000
-    }
-    
-    private func setupRegion() {
-        region = defaultMapLocation
     }
 }
 
 // MARK: - Public Methods
 extension MapViewModel {
 
+    /// Called when the user changes the location toggle.
+    func updateUserTracking() {
+        guard isTrackingUser else {
+            position = .region(Self.defaultMapLocation)
+            return
+        }
+        checkUserAuthorizationStatus()
+    }
+}
+
+// MARK: - Private Methods
+private extension MapViewModel {
+
     func checkUserAuthorizationStatus() {
-
         switch locationManager.authorizationStatus {
-
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
-        case .denied:
-            isUserLocalizationAllowed.toggle()
+        case .denied, .restricted:
+            isTrackingUser = false
+            isLocationDenied = true
         case .authorizedAlways, .authorizedWhenInUse:
-            setupLocationManager()
-            setupRegion()
-        case .restricted:
-            break
+            position = .userLocation(fallback: .region(Self.defaultMapLocation))
         @unknown default:
             break
         }
-    }
-
-    func renderRegion(_ location: CLLocation) {
-        let coordinate = CLLocationCoordinate2D(latitude: location.coordinate.latitude,
-                                                longitude: location.coordinate.longitude)
-        let coordinateDelta = 0.1
-        let span = MKCoordinateSpan(latitudeDelta: coordinateDelta,
-                                    longitudeDelta: coordinateDelta)
-
-        region = MKCoordinateRegion(center: coordinate, 
-                                    span: span)
     }
 }
 
@@ -87,20 +78,8 @@ extension MapViewModel {
 extension MapViewModel: CLLocationManagerDelegate {
     
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        // Also called when the manager is created, before the user asks for the location.
+        guard isTrackingUser else { return }
         checkUserAuthorizationStatus()
     }
-
-    func locationManager(_ manager: CLLocationManager, 
-                         didUpdateLocations locations: [CLLocation]) {
-
-        guard let location = locations.last else { return }
-        renderRegion(location)
-    }
-
-    func locationManager(_ manager: CLLocationManager, 
-                         didFailWithError error: Error) {
-
-        print(error.localizedDescription)
-    }
 }
-

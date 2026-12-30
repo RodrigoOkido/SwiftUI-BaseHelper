@@ -15,57 +15,45 @@ struct MapView: View {
     // MARK: - ViewModel
     @State private var viewModel: MapViewModel
 
-    // MARK: - Property Wrappers
-    @State var toggleStatus: Bool
-    
     // MARK: - Initializer
-    init(viewModel: MapViewModel = MapViewModel(),
-         toggleStatus: Bool = false) {
+    init(viewModel: MapViewModel = MapViewModel()) {
         self.viewModel = viewModel
-        self.toggleStatus = toggleStatus
     }
 
     // MARK: - Content
     var body: some View {
 
         ZStack {
-            Map(initialPosition: .region(viewModel.region), interactionModes: .all)
-                .edgesIgnoringSafeArea([.top, .leading, .trailing])
-                .onChange(of: toggleStatus) { status, _ in
-                    if !status {
-                        viewModel.region = viewModel.defaultMapLocation
-                    } else {
-                        viewModel.checkUserAuthorizationStatus()
-                    }
+            Map(position: $viewModel.position, interactionModes: .all) {
+                if viewModel.isTrackingUser {
+                    UserAnnotation()
                 }
-
-//            Map(coordinateRegion: $viewModel.region,
-//                showsUserLocation: toggleStatus ? true : false,
-//                userTrackingMode: .constant(.follow))
+            }
+            .ignoresSafeArea(edges: [.top, .leading, .trailing])
+            .onChange(of: viewModel.isTrackingUser) {
+                viewModel.updateUserTracking()
+            }
 
             VStack {
                 Spacer()
                 HStack {
                     Spacer()
-                    Toggle("Your Location?", isOn: $toggleStatus)
+                    Toggle("Your Location?", isOn: $viewModel.isTrackingUser)
                         .padding()
-                        .foregroundColor(.white)
+                        .foregroundStyle(AppColor.textWhite.color)
                 }
                 .padding(InsetSpacing.quark)
                 .background(AppColor.backgroundBlack.color)
                 .opacity(OpacityLevel.opaque)
             }
         }
-        .alert(isPresented: $viewModel.isUserLocalizationAllowed) {
+        .alert(isPresented: $viewModel.isLocationDenied) {
             Alert(title: Text("Localization Denied"),
                   message: Text("Please enable localizations permission in App Settings to track your current location."),
                   dismissButton: .default(Text("Go to settings"),
                                           action: {
                 UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
             }))
-        }
-        .onAppear {
-            viewModel.checkUserAuthorizationStatus()
         }
     }
 }
