@@ -32,8 +32,7 @@ public struct TertiaryButtonStyle: ButtonStyle {
                             .foregroundStyle(style.iconColor)
                             .frame(width: IconSize.md, height: IconSize.md)
                             .aspectRatio(contentMode: .fit)
-                            .accessibilityLabel("Icon")
-                            .accessibilityAddTraits(.isImage)
+                            .accessibilityHidden(true)
                         Spacer()
                         configuration.label
                             .font(style.font)
@@ -41,8 +40,6 @@ public struct TertiaryButtonStyle: ButtonStyle {
                             .bold()
                             .padding(.horizontal, ButtonPadding.xsmall.value)
                             .padding(.bottom, ButtonPadding.small.value)
-                            .accessibilityLabel("Label")
-                            .accessibilityAddTraits(.isStaticText)
                     }
                 }
         }

@@ -27,8 +27,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
                     .foregroundStyle(style.iconColor)
                     .frame(width: IconSize.sm, height: IconSize.sm)
                     .aspectRatio(contentMode: .fit)
-                    .accessibilityLabel("Icon")
-                    .accessibilityAddTraits(.isImage)
+                    .accessibilityHidden(true)
             }
             configuration.label
                 .font(style.font)
@@ -36,8 +35,6 @@ public struct PrimaryButtonStyle: ButtonStyle {
                 .bold()
                 .contentShape(Rectangle())
                 .opacity(configuration.isPressed ? OpacityLevel.opaque : OpacityLevel.solid)
-                .accessibilityLabel("Label")
-                .accessibilityAddTraits(.isStaticText)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, ButtonPadding.large.value)

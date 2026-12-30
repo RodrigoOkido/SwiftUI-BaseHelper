@@ -27,21 +27,23 @@ public struct SecondaryButtonStyle: ButtonStyle {
                 .fill(style.backgroundColor)
                 .frame(width: 60, height: 60)
                 .overlay {
-                    icon
-                        .resizable()
-                        .foregroundStyle(style.iconColor)
-                        .frame(width: IconSize.sm, height: IconSize.sm)
-                        .aspectRatio(contentMode: .fit)
-                        .accessibilityLabel("Icon")
-                        .accessibilityAddTraits(.isImage)
+                    Label {
+                        configuration.label
+                    } icon: {
+                        icon
+                            .resizable()
+                            .foregroundStyle(style.iconColor)
+                            .frame(width: IconSize.sm, height: IconSize.sm)
+                            .aspectRatio(contentMode: .fit)
+                    }
+                    .labelStyle(.iconOnly)
+                    .accessibilityHidden(shouldShowLabel)
                 }
             if shouldShowLabel {
                 configuration.label
                     .font(style.font)
                     .foregroundColor(style.textColor)
                     .bold()
-                    .accessibilityLabel("Label")
-                    .accessibilityAddTraits(.isStaticText)
             }
         }
         .padding(StackSpacing.nano)

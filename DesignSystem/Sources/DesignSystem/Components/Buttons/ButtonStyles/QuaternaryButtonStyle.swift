@@ -28,13 +28,16 @@ public struct QuaternaryButtonStyle: ButtonStyle {
                 .overlay {
                     VStack(alignment: .center, spacing: StackSpacing.quark) {
                         Spacer()
-                        icon
-                            .resizable()
-                            .foregroundStyle(style.iconColor)
-                            .frame(width: IconSize.md, height: IconSize.md)
-                            .aspectRatio(contentMode: .fit)
-                            .accessibilityLabel("Icon")
-                            .accessibilityAddTraits(.isImage)
+                        Label {
+                            configuration.label
+                        } icon: {
+                            icon
+                                .resizable()
+                                .foregroundStyle(style.iconColor)
+                                .frame(width: IconSize.md, height: IconSize.md)
+                                .aspectRatio(contentMode: .fit)
+                        }
+                        .labelStyle(.iconOnly)
                         Spacer()
                     }
                 }
