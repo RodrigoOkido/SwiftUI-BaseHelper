@@ -83,7 +83,7 @@ struct CreditCardFrontView: View {
 
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: StackSpacing.nano) {
-                        Text("CARD HOLDER")
+                        Text("CARD HOLDER", bundle: .module)
                             .font(.system(size: 9, weight: .medium))
                             .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.medium))
                         Text(accountHolderValue)
@@ -94,7 +94,7 @@ struct CreditCardFrontView: View {
                     Spacer()
 
                     VStack(alignment: .trailing, spacing: 3) {
-                        Text("EXPIRES")
+                        Text("EXPIRES", bundle: .module)
                             .font(.system(size: 9, weight: .medium))
                             .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.medium))
                         Text(expirationDateValue)

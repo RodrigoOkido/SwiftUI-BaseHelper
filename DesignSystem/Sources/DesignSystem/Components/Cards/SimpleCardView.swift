@@ -53,7 +53,7 @@ public struct SimpleCardView: View {
                     .resizable()
                     .scaledToFill()
                     .frame(height: 150)
-                    .accessibilityLabel("Card header image")
+                    .accessibilityLabel(Text("Card header image", bundle: .module))
                     .accessibilityAddTraits(.isImage)
                 Divider()
                     .padding(.vertical, StackSpacing.nano)
@@ -82,7 +82,7 @@ public struct SimpleCardView: View {
                 action()
             }
         }
-        .accessibilityLabel("Card")
+        .accessibilityLabel(Text("Card", bundle: .module))
     }
 }
 

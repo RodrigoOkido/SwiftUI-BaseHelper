@@ -85,7 +85,7 @@ public struct ProgressBarView: View {
                 .progressViewStyle(.linear)
                 .tint(statusColor)
                 .scaleEffect(x: 1, y: thickness.rawValue)
-                .accessibilityLabel("Linear Progress Bar")
+                .accessibilityLabel(Text("Linear Progress Bar", bundle: .module))
                 .accessibilityValue(String(format: "%.0f%% completed", progress * 100))
         case .circular:
             ZStack {
@@ -100,7 +100,7 @@ public struct ProgressBarView: View {
                     .font(.headline)
                     .bold()
             }
-            .accessibilityLabel("Circular Progress Bar")
+            .accessibilityLabel(Text("Circular Progress Bar", bundle: .module))
             .accessibilityValue(String(format: "%.0f%% completed", progress * 100))
         }
     }

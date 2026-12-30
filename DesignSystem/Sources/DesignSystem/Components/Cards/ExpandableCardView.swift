@@ -65,7 +65,7 @@ public struct ExpandableCardView<Content: View>: View {
                         .resizable()
                         .frame(width: IconSize.xxs, height: IconSize.xxs)
                         .foregroundStyle(AppColor.textBlack.color)
-                        .accessibilityLabel("Card icon")
+                        .accessibilityLabel(Text("Card icon", bundle: .module))
                         .accessibilityAddTraits(.isImage)
                 }
                 Text(title)
@@ -77,8 +77,8 @@ public struct ExpandableCardView<Content: View>: View {
                 Spacer()
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                     .foregroundStyle(AppColor.backgroundBlack.color)
-                    .accessibilityLabel("Expands or Collapse icon")
-                    .accessibilityValue(isExpanded ? "Expanded icon" : "Collapsed icon")
+                    .accessibilityLabel(Text("Expands or Collapse icon", bundle: .module))
+                    .accessibilityValue(Text(isExpanded ? "Expanded icon" : "Collapsed icon", bundle: .module))
                     .accessibilityAddTraits(.isImage)
 
             }
@@ -89,7 +89,7 @@ public struct ExpandableCardView<Content: View>: View {
                     isExpanded.toggle()
                 }
             }
-            .accessibilityLabel("Expandable Card")
+            .accessibilityLabel(Text("Expandable Card", bundle: .module))
             .accessibilityAddTraits(.isButton)
             
             if isExpanded {

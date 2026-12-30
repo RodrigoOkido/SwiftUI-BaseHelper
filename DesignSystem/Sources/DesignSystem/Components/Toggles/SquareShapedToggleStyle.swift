@@ -42,7 +42,11 @@ public struct SquareShapedToggleStyle: ToggleStyle {
                         .frame(width: 55, height: 28)
                         .offset(x: configuration.isOn ? 22 : -22)
                     if withLabel {
-                        Text(configuration.isOn ? "ON" : "OFF")
+                        Text(configuration.isOn ? "ON" : "OFF", bundle: .module)
+                            // Translations can be longer than the thumb.
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                            .frame(width: 45)
                             .offset(x: configuration.isOn ? 22 : -22)
                             .foregroundStyle(AppColor.textBlack.color)
                     }
@@ -51,8 +55,8 @@ public struct SquareShapedToggleStyle: ToggleStyle {
                 .onTapGesture {
                     configuration.isOn.toggle()
                 }
-                .accessibilityLabel("Toggle")
-                .accessibilityValue(configuration.isOn ? "ON" : "OFF")
+                .accessibilityLabel(Text("Toggle", bundle: .module))
+                .accessibilityValue(Text(configuration.isOn ? "ON" : "OFF", bundle: .module))
                 .accessibilityAddTraits(.isToggle)
         }
     }

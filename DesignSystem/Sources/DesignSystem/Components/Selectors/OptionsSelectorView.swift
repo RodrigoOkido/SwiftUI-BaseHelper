@@ -84,8 +84,8 @@ public struct OptionsSelectorView: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Radio button \(option)")
-                .accessibilityValue(isOptionSelected(option) ? "Radio selected" : "Radio unselected")
+                .accessibilityLabel(Text("Radio button \(option)", bundle: .module))
+                .accessibilityValue(Text(isOptionSelected(option) ? "Radio selected" : "Radio unselected", bundle: .module))
                 .accessibilityAddTraits(.isButton)
             }
         }
@@ -110,8 +110,8 @@ public struct OptionsSelectorView: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Checkbox \(option)")
-                .accessibilityValue(isOptionSelected(option) ? "Checkbox selected" : "Checkbox unselected")
+                .accessibilityLabel(Text("Checkbox \(option)", bundle: .module))
+                .accessibilityValue(Text(isOptionSelected(option) ? "Checkbox selected" : "Checkbox unselected", bundle: .module))
                 .accessibilityAddTraits(.isButton)
             }
         }

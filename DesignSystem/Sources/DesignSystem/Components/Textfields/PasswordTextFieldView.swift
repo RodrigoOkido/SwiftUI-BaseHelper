@@ -63,7 +63,7 @@ public struct PasswordTextFieldView: CustomTextField, View {
                     .focused($isFocused)
                     .padding(.horizontal, InsetSpacing.quark)
                     .accessibilityLabel(placeholder)
-                    .accessibilityHint("Insert your password")
+                    .accessibilityHint(Text("Insert your password", bundle: .module))
                     
                     Spacer()
                     Image(systemName: "eye")
@@ -73,7 +73,7 @@ public struct PasswordTextFieldView: CustomTextField, View {
                         .onTapGesture {
                             shouldShowPassword = false
                         }
-                        .accessibilityLabel("Hide password")
+                        .accessibilityLabel(Text("Hide password", bundle: .module))
                         .accessibilityAddTraits(.isButton)
                 } else {
                     SecureField(placeholder, text: $textContent)
@@ -87,7 +87,7 @@ public struct PasswordTextFieldView: CustomTextField, View {
                         .onTapGesture {
                             shouldShowPassword = true
                         }
-                        .accessibilityLabel("Show password")
+                        .accessibilityLabel(Text("Show password", bundle: .module))
                         .accessibilityAddTraits(.isButton)
                 }
 

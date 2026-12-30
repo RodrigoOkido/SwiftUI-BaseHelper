@@ -69,7 +69,7 @@ public struct MessageBubbleView: View {
                 .clipShape(RoundedRectangle(cornerRadius: CornerRadius.lg))
                 .frame(maxWidth: maxWidth, alignment: alignment == .leading ? .leading : .trailing)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(alignment == .trailing ? "Sent message" : "Received message")
+                .accessibilityLabel(Text(alignment == .trailing ? "Sent message" : "Received message", bundle: .module))
                 .accessibilityValue(text)
                 .accessibilityAddTraits(.isStaticText)
             if alignment == .leading {

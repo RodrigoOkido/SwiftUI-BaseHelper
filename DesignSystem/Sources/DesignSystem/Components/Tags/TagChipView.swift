@@ -66,8 +66,8 @@ public struct TagChipView: View {
         .padding(.horizontal, InsetSpacing.nano)
         .padding(.vertical, StackSpacing.quark)
         .background(background)
-        .accessibilityLabel("Tag Chip")
-        .accessibilityValue("\(label) tag with color \(color.color.description)")
+        .accessibilityLabel(Text("Tag Chip", bundle: .module))
+        .accessibilityValue(Text("\(label) tag with color \(color.color.description)", bundle: .module))
     }
 
     @ViewBuilder

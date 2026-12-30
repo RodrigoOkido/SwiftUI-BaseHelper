@@ -38,8 +38,8 @@ public struct RoundedShapedToggleStyle: ToggleStyle {
                 .onTapGesture {
                     configuration.isOn.toggle()
                 }
-                .accessibilityLabel("Toggle")
-                .accessibilityValue(configuration.isOn ? "ON" : "OFF")
+                .accessibilityLabel(Text("Toggle", bundle: .module))
+                .accessibilityValue(Text(configuration.isOn ? "ON" : "OFF", bundle: .module))
                 .accessibilityAddTraits(.isToggle)
         }
     }

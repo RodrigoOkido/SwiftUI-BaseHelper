@@ -60,7 +60,7 @@ struct CreditCardBackView: View {
                     }
 
                     VStack(spacing: StackSpacing.nano) {
-                        Text("CVV")
+                        Text("CVV", bundle: .module)
                             .font(.system(size: 9, weight: .bold))
                             .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.medium))
                         ZStack {
@@ -79,7 +79,7 @@ struct CreditCardBackView: View {
 
                 HStack {
                     Spacer()
-                    Text("SWIFT BANK")
+                    Text("SWIFT BANK", bundle: .module)
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundStyle(AppColor.textWhite.color.opacity(OpacityLevel.semiTransparent))
                         .tracking(3)
