@@ -75,7 +75,7 @@ public struct SimpleCardView: View {
             .padding()
         }
         .background(AppColor.backgroundWhite.color)
-        .cornerRadius(CornerRadius.sm)
+        .clipShape(.rect(cornerRadius: CornerRadius.sm))
         .shadow(color: .black.opacity(OpacityLevel.transparent), radius: 2, y: 2)
         .onTapGesture {
             if let action {

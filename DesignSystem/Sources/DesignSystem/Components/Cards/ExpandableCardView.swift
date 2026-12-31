@@ -104,7 +104,7 @@ public struct ExpandableCardView<Content: View>: View {
             }
         }
         .background(AppColor.backgroundWhite.color)
-        .cornerRadius(CornerRadius.sm)
+        .clipShape(.rect(cornerRadius: CornerRadius.sm))
         .overlay(
             RoundedRectangle(cornerRadius: CornerRadius.sm)
                 .stroke(backgroundColor?.color ?? AppColor.backgroundClear.color, lineWidth: 1)

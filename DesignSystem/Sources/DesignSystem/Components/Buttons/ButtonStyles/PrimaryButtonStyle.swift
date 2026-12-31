@@ -40,7 +40,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
         .padding(.horizontal, ButtonPadding.large.value)
         .padding(.vertical, ButtonPadding.normal.value)
         .background(style.backgroundColor)
-        .cornerRadius(CornerRadius.xxs)
+        .clipShape(.rect(cornerRadius: CornerRadius.xxs))
         .accessibilityAddTraits(.isButton)
     }
 }

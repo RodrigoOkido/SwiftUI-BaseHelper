@@ -33,7 +33,7 @@ struct FavoriteMoviesView: View {
                               text: $searchText)
                         .padding(InsetSpacing.quark)
                         .background(AppColor.backgroundGray.color)
-                        .cornerRadius(CornerRadius.nano)
+                        .clipShape(.rect(cornerRadius: CornerRadius.nano))
                 }
                 .padding()
                 List(searchText.isEmpty ? favoriteMovies :  searchMovieResult) { movie in

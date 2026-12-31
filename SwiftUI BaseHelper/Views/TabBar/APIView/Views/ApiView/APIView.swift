@@ -108,7 +108,7 @@ struct APIView: View {
                             }
                             .frame(width: WidthSize.xl,
                                    height: HeightSize.xxxl)
-                            .cornerRadius(CornerRadius.sm)
+                            .clipShape(.rect(cornerRadius: CornerRadius.sm))
                             VStack(alignment: .leading) {
                                 HStack(spacing: 10) {
                                     Text(movie.title)

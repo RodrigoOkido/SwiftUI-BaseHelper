@@ -105,7 +105,7 @@ public struct CustomButton: View {
             .frame(maxWidth: .infinity)
             .padding(.horizontal, padding.value)
             .background(type.backgroundColor)
-            .cornerRadius(cornerRadius.value)
+            .clipShape(.rect(cornerRadius: cornerRadius.value))
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius.value)
                     .stroke(borderColor ?? .clear, lineWidth: 1)

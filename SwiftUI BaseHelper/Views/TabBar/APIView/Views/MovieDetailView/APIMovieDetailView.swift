@@ -30,7 +30,7 @@ struct APIMovieDetailView: View {
                 .frame(width: WidthSize.lg,
                        height: HeightSize.xxl,
                        alignment: .center)
-                .cornerRadius(CornerRadius.sm)
+                .clipShape(.rect(cornerRadius: CornerRadius.sm))
                 VStack(alignment: .leading) {
                     Text(viewModel.movie.title)
                         .font(.title2)
