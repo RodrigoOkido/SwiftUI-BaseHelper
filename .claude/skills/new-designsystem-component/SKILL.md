@@ -38,15 +38,25 @@ this repo. Follow the reference file below.
 6. **Accessibility** — add `.accessibilityLabel` / `.accessibilityValue` / `.accessibilityAddTraits`
    as `SimpleCardView` does.
 
-7. **Additive only** — do **not** edit existing documented DesignSystem code (CLAUDE.md §2/§7).
+7. **Localization** — depends on where the text is written:
+   - **Written in the component** (visible or accessibility): look it up in the package with
+     `Text("Card icon", bundle: .module)` or `.accessibilityLabel(Text("Card icon", bundle: .module))`.
+     Without the bundle it is searched in the app and never translated. Then add the key to
+     `DesignSystem/Sources/DesignSystem/Resources/Localizable.xcstrings` with its `pt-BR` value,
+     keeping every argument (`%@`, `%lld`) in the translation.
+   - **Received from the app**: use `LocalizedStringKey` and do **not** add a bundle, since the
+     translation is in the app catalog. Use `String` only for data that is not translated.
+   - Check that the longer `pt-BR` text fits the layout.
 
-8. *(Optional)* add a matching test under `DesignSystem/Tests/` using Swift `Testing`
+8. **Additive only** — do **not** edit existing documented DesignSystem code (CLAUDE.md §2/§7).
+
+9. *(Optional)* add a matching test under `DesignSystem/Tests/` using Swift `Testing`
    (`@Suite`/`@Test`/`#expect`).
 
-9. **Build to verify** (from the package root):
-   ```bash
-   cd DesignSystem && swift build
-   ```
+10. **Build to verify** (from the package root):
+    ```bash
+    cd DesignSystem && swift build
+    ```
 
 ## Scaffold
 
@@ -77,7 +87,7 @@ public struct <Name>: View {
     // MARK: - Private Properties
 
     /// <Describe this property.>
-    private let title: String
+    private let title: LocalizedStringKey
 
     /// <Optional tap action.>
     private let action: (() -> Void)?
@@ -88,7 +98,7 @@ public struct <Name>: View {
     }
 
     // MARK: - Initializer
-    public init(title: String,
+    public init(title: LocalizedStringKey,
                 action: (() -> Void)? = nil) {
         self.title = title
         self.action = action
@@ -103,9 +113,9 @@ public struct <Name>: View {
                 .accessibilityAddTraits(.isStaticText)
         }
         .padding(InsetSpacing.md)
-        .cornerRadius(CornerRadius.sm)
+        .clipShape(.rect(cornerRadius: CornerRadius.sm))
         .onTapGesture { action?() }
-        .accessibilityLabel("<Name>")
+        .accessibilityLabel(Text("<Name>", bundle: .module))
     }
 }
 
