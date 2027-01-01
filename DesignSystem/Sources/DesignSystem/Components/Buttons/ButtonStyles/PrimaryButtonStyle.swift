@@ -31,7 +31,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
             }
             configuration.label
                 .font(style.font)
-                .foregroundColor(style.textColor)
+                .foregroundStyle(style.textColor)
                 .bold()
                 .contentShape(Rectangle())
                 .opacity(configuration.isPressed ? OpacityLevel.opaque : OpacityLevel.solid)

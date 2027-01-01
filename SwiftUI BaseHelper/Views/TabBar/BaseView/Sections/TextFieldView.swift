@@ -11,7 +11,6 @@ import DesignSystem
 struct TextFieldView: View {
     
     // MARK: - Property Wrappers
-    @AppStorage("isDarkMode") private var isDarkMode = false
     @State var simpleTextFieldInput: String
     @State var regularTextFieldInput: String
     @State var regularTextFieldInput2: String

@@ -102,7 +102,7 @@ public struct OptionsSelectorView: View {
                               ? "checkmark.square.fill"
                               : "square")
                             .font(.system(size: 24))
-                            .foregroundColor(isOptionSelected(option) ? .blue : .gray)
+                            .foregroundStyle(isOptionSelected(option) ? .blue : .gray)
                         
                         Text(option)
                             .accessibilityLabel(option)

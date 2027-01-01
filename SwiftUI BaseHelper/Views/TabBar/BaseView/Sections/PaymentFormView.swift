@@ -33,37 +33,40 @@ struct PaymentFormView: View {
     
     // MARK: - Content
     var body: some View {
-        VStack(spacing: StackSpacing.xl) {
-            CreditCardView(flipped: $flippedCard,
-                           accountNumber: $accountNumber,
-                           accountHolder: $cardHolder,
-                           expirationDate: $expirationDate,
-                           cvv: $cvv)
-            
-            VStack(alignment: .leading, spacing: StackSpacing.md) {
-                RegularTextFieldView(style: .underline,
-                                    fieldName: "Account Number",
-                                    placeholder: "Account number",
-                                    textContent: $accountNumber)
-                RegularTextFieldView(style: .underline,
-                                    fieldName: "Card Holder",
-                                    placeholder: "Card Holder name",
-                                    textContent: $cardHolder)
-                RegularTextFieldView(style: .underline,
-                                    fieldName: "Expiration Date",
-                                    placeholder: "Date",
-                                    textContent: $expirationDate) 
-                RegularTextFieldView(style: .underline,
-                                    fieldName: "CVV",
-                                    placeholder: "CVV",
-                                    textContent: $cvv) { focused in
-                    flippedCard = focused ? true : false
+        ScrollView {
+            VStack(spacing: StackSpacing.xl) {
+                CreditCardView(flipped: $flippedCard,
+                               accountNumber: $accountNumber,
+                               accountHolder: $cardHolder,
+                               expirationDate: $expirationDate,
+                               cvv: $cvv)
+                
+                VStack(alignment: .leading, spacing: StackSpacing.md) {
+                    RegularTextFieldView(style: .underline,
+                                         fieldName: "Account Number",
+                                         placeholder: "Account number",
+                                         textContent: $accountNumber)
+                    RegularTextFieldView(style: .underline,
+                                         fieldName: "Card Holder",
+                                         placeholder: "Card Holder name",
+                                         textContent: $cardHolder)
+                    RegularTextFieldView(style: .underline,
+                                         fieldName: "Expiration Date",
+                                         placeholder: "Date",
+                                         textContent: $expirationDate)
+                    RegularTextFieldView(style: .underline,
+                                         fieldName: "CVV",
+                                         placeholder: "CVV",
+                                         textContent: $cvv) { focused in
+                        flippedCard = focused ? true : false
+                    }
                 }
             }
+            .padding(.horizontal, InsetSpacing.lg)
+            .navigationTitle("Payment Form")
+            .navigationBarTitleDisplayMode(.large)
         }
-        .padding(.horizontal, InsetSpacing.lg)
-        .navigationTitle("Payment Form")
-        .navigationBarTitleDisplayMode(.large)
+        .scrollIndicators(.hidden)
     }
 }
 

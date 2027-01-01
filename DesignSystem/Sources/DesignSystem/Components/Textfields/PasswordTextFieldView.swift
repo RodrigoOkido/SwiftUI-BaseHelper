@@ -18,7 +18,6 @@ import SwiftUI
 public struct PasswordTextFieldView: CustomTextField, View {
     
     // MARK: - Property Wrappers
-    @AppStorage("isDarkMode") private var isDarkMode = false
     @FocusState public var isFocused: Bool
     @Binding public var textContent: String
     @State public var shouldShowPassword: Bool

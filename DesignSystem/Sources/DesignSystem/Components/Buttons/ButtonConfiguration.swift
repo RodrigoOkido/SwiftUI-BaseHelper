@@ -26,8 +26,7 @@ public enum ButtonConfigurationStyle {
     }
     var iconColor: Color {
         switch self {
-        case .regular: AppColor.backgroundWhite.color
-        default: AppColor.backgroundClear.color
+        default: AppColor.textPrimary.color
         }
     }
     var textColor: Color {

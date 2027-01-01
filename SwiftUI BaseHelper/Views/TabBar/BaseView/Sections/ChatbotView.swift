@@ -25,7 +25,7 @@ struct ChatbotView: View {
     var body: some View {
         VStack(spacing: StackSpacing.md) {
             ScrollViewReader { proxy in
-                ScrollView(showsIndicators: false) {
+                ScrollView {
                     VStack(spacing: StackSpacing.xxs) {
                         ForEach(messages) { message in
                             MessageBubbleView(text: message.text,
@@ -36,6 +36,7 @@ struct ChatbotView: View {
                     }
                     .padding(.horizontal, InsetSpacing.md)
                 }
+                .scrollIndicators(.hidden)
                 .onChange(of: messages.count) {
                     scrollToLastMessage(using: proxy)
                 }

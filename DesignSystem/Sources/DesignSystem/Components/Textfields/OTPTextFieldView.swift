@@ -72,7 +72,7 @@ private struct OTPTextField: View {
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.center)
                 .font(.title2.bold())
-                .foregroundColor(.primary)
+                .foregroundStyle(.primary)
                 .frame(width: 45, height: 60)
                 .onReceive(Just(text)) { _ in
                     if text.count > 1 {

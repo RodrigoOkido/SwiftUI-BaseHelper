@@ -32,11 +32,6 @@ struct APIView: View {
     @State private var selectedBar: MovieTabMenu = .movieList
     @State private var favMovies: [FavoriteMovie] = []
     @Query(sort: \FavoriteMovie.title) var favoriteMovies: [FavoriteMovie]
-    
-    // MARK: - Computed Properties
-    private var isDarkModeEnabled: Bool {
-        return colorScheme == .dark
-    }
 
     // MARK: - Initializer
     init(viewModel: APIViewModel = APIViewModel()) {
@@ -113,7 +108,7 @@ struct APIView: View {
                                 HStack(spacing: 10) {
                                     Text(movie.title)
                                         .bold()
-                                        .foregroundColor(isDarkModeEnabled ? .white : .black)
+                                        .foregroundStyle(AppColor.textPrimary.color)
                                     Button {
                                         addOrRemoveMovieFromFavorites(movie: movie)
                                     } label: {
@@ -131,9 +126,9 @@ struct APIView: View {
                                     .font(.body)
                                     .frame(height: HeightSize.huge)
                                     .multilineTextAlignment(.leading)
-                                    .foregroundColor(isDarkModeEnabled ? .white : .black)
+                                    .foregroundStyle(AppColor.textPrimary.color)
                                 Text("Average Score: \(String(format: "%.2f", movie.vote_average))")
-                                    .foregroundColor(isDarkModeEnabled ? .white : .black)
+                                    .foregroundStyle(AppColor.textPrimary.color)
                             }
                         }
                     }

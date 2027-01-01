@@ -42,7 +42,7 @@ public struct SecondaryButtonStyle: ButtonStyle {
             if shouldShowLabel {
                 configuration.label
                     .font(style.font)
-                    .foregroundColor(style.textColor)
+                    .foregroundStyle(style.textColor)
                     .bold()
             }
         }

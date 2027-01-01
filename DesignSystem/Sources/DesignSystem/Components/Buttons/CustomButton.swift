@@ -89,7 +89,7 @@ public struct CustomButton: View {
                 }
                 Text(title)
                     .font(type.font)
-                    .foregroundColor(type.textColor)
+                    .foregroundStyle(type.textColor)
                     .bold()
                 if let trailingImage {
                     trailingImage

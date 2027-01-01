@@ -23,7 +23,7 @@ struct ChartsView: View {
 
     // MARK: - Content
     var body: some View {
-        ScrollView(showsIndicators: false) {
+        ScrollView {
             VStack {
                 
                 // MARK: - BAR MARK
@@ -117,6 +117,7 @@ struct ChartsView: View {
                 .padding([.bottom], InsetSpacing.md)
             }
         }
+        .scrollIndicators(.hidden)
         .navigationTitle("Charts")
         .navigationBarTitleDisplayMode(.large)
     }

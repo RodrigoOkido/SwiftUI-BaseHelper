@@ -16,7 +16,7 @@ struct BaseView: View {
     // MARK: - Content
     var body: some View {
         
-        ScrollView(showsIndicators: false) {
+        ScrollView {
             VStack(alignment: .leading) {
                 Section("Components") {
                     CustomButton(title: "Buttons",
@@ -99,6 +99,7 @@ struct BaseView: View {
             }
             .padding()
         }
+        .scrollIndicators(.hidden)
         .navigationTitle("Topics")
         .navigationBarTitleDisplayMode(.large)
     }

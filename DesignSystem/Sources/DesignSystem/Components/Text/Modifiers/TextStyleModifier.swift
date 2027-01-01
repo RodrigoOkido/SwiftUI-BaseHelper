@@ -20,7 +20,7 @@ struct TextStyleModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(style.font)
-            .foregroundColor(style.textColor)
+            .foregroundStyle(style.textColor)
             .fontWeight(style.fontWeight)
     }
 }

@@ -10,7 +10,6 @@ import DesignSystem
 
 struct FavoriteMoviesView: View {
     
-    @AppStorage("isDarkMode") private var isDarkMode = false
     @Environment(\.modelContext) var modelContext
     @Query(sort: \FavoriteMovie.title) var favoriteMovies: [FavoriteMovie]
     

@@ -36,7 +36,7 @@ public struct TertiaryButtonStyle: ButtonStyle {
                         Spacer()
                         configuration.label
                             .font(style.font)
-                            .foregroundColor(style.textColor)
+                            .foregroundStyle(style.textColor)
                             .bold()
                             .padding(.horizontal, ButtonPadding.xsmall.value)
                             .padding(.bottom, ButtonPadding.small.value)

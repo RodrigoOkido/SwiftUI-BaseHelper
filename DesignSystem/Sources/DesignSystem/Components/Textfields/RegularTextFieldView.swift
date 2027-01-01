@@ -20,7 +20,6 @@ import SwiftUI
 public struct RegularTextFieldView: CustomTextField, View {
     
     // MARK: - Property Wrappers
-    @AppStorage("isDarkMode") private var isDarkMode = false
     @Binding public var textContent: String
     @FocusState public var isFocused: Bool
 

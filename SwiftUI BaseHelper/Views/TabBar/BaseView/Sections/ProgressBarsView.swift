@@ -60,15 +60,6 @@ struct ProgressBarsView: View {
         }
         .navigationTitle("Progress Bars")
     }
-
-    @ViewBuilder
-    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(.footnote)
-            .fontWeight(.semibold)
-            .foregroundStyle(AppColor.textGray.color)
-            .textCase(.uppercase)
-    }
 }
 
 #Preview {

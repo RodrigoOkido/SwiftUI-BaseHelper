@@ -9,9 +9,6 @@ import DesignSystem
 
 struct CustomTextAndFontView: View {
     
-    // MARK: - Property Wrappers
-    @AppStorage("isDarkMode") private var isDarkMode = false
-    
     // MARK: - Content
     var body: some View {
         VStack {
@@ -57,15 +54,6 @@ struct CustomTextAndFontView: View {
         }
         .navigationTitle("Fonts")
         .navigationBarTitleDisplayMode(.large)
-    }
-    
-    @ViewBuilder
-    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(.footnote)
-            .fontWeight(.semibold)
-            .foregroundStyle(AppColor.textGray.color)
-            .textCase(.uppercase)
     }
 }
 

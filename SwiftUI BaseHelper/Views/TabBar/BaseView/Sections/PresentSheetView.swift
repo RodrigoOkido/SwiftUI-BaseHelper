@@ -57,15 +57,6 @@ struct PresentSheetView: View {
         .navigationTitle("Bottomsheet Types")
         .navigationBarTitleDisplayMode(.large)
     }
-    
-    @ViewBuilder
-    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(.footnote)
-            .fontWeight(.semibold)
-            .foregroundStyle(AppColor.textGray.color)
-            .textCase(.uppercase)
-    }
 }
 
 struct SheetView: View {
