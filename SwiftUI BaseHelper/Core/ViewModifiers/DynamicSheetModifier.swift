@@ -19,14 +19,12 @@ struct DynamicSheetModifier: ViewModifier {
 
     // MARK: - Content
     func body(content: Content) -> some View {
-        content.background(
-            GeometryReader { geo -> Color in
-                DispatchQueue.main.async {
-                    height = geo.size.height
-                }
-                return Color.clear
+        content
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { newHeight in
+                height = newHeight
             }
-        )
-        .presentationDetents([.height(height)])
+            .presentationDetents([.height(height)])
     }
 }
