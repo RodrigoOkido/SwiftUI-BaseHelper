@@ -16,7 +16,7 @@ struct PresentSheetView: View {
     // MARK: - Content
     var body: some View {
         VStack(alignment: .leading, spacing: StackSpacing.lg) {
-            sectionHeader("Bottomsheet Options")
+            SectionHeader("Bottomsheet Options")
             VStack(spacing: StackSpacing.nano) {
                 CustomButton(type: .regular,
                              title: "Show small Sheet",

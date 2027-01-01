@@ -34,12 +34,12 @@ struct ButtonsView: View {
                     .textStyle(.subtitle)
                     .padding(.top, InsetSpacing.md)
                 VStack(alignment: .leading, spacing: StackSpacing.xs) {
-                    sectionHeader("Checkbox selector")
+                    SectionHeader("Checkbox selector")
                     OptionsSelectorView(type: .checkbox,
                                         options: ["Option 1", "Option 2", "Option 3"],
                                         selected: $selectedOptions)
                     Divider()
-                    sectionHeader("Radio type selector")
+                    SectionHeader("Radio type selector")
                         .padding(.top, InsetSpacing.xs)
                     OptionsSelectorView(type: .radio,
                                         options: ["Option 1", "Option 2", "Option 3"],
@@ -56,7 +56,7 @@ struct ButtonsView: View {
     
     private var primaryStyleButtons: some View {
         VStack(alignment: .leading, spacing: StackSpacing.xs) {
-            sectionHeader("Style 1")
+            SectionHeader("Style 1")
             ScrollView {
                 Button("Home") {
                     print("Custom button")
@@ -80,7 +80,7 @@ struct ButtonsView: View {
     
     private var secondaryStyleButtons: some View {
         VStack(alignment: .leading, spacing: StackSpacing.xs) {
-            sectionHeader("Style 2")
+            SectionHeader("Style 2")
             ScrollView(.horizontal) {
                 HStack {
                     Button("Home") {
@@ -102,7 +102,7 @@ struct ButtonsView: View {
                 }
             }
             
-            sectionHeader("Style 2 alternative")
+            SectionHeader("Style 2 alternative")
                 .padding(.top, StackSpacing.micro)
             ScrollView(.horizontal) {
                 HStack {
@@ -129,7 +129,7 @@ struct ButtonsView: View {
     
     private var tertiaryStyleButtons: some View {
         VStack(alignment: .leading, spacing: StackSpacing.xs) {
-            sectionHeader("Style 3")
+            SectionHeader("Style 3")
             ScrollView(.horizontal) {
                 HStack {
                     Button("Home") {
@@ -155,7 +155,7 @@ struct ButtonsView: View {
     
     private var quaternaryStyleButtons: some View {
         VStack(alignment: .leading, spacing: StackSpacing.xs) {
-            sectionHeader("Style 4")
+            SectionHeader("Style 4")
             ScrollView(.horizontal) {
                 HStack {
                     Button("Home") {

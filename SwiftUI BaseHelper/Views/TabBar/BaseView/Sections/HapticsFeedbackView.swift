@@ -15,7 +15,7 @@ struct HapticsFeedbackView: View {
             Text("You must test this on a real device to feel the different feedback types")
                 .padding(.bottom, StackSpacing.xxs)
             VStack(alignment: .leading) {
-                sectionHeader("Notification Feedback types")
+                SectionHeader("Notification Feedback types")
                 HStack {
                     Button("Success") {
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -35,7 +35,7 @@ struct HapticsFeedbackView: View {
                     .frame(width: 110, height: 60)
 
                 }
-                sectionHeader("Impact Feedback types")
+                SectionHeader("Impact Feedback types")
                     .padding(.top, 30)
                 HStack {
                     Spacer()

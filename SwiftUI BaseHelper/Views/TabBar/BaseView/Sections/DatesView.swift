@@ -38,48 +38,48 @@ struct DatesView: View {
                 VStack(alignment: .leading, spacing: StackSpacing.micro) {
 
                     // localDateType3
-                    sectionHeader("Format - dd/MM/yyyy")
+                    SectionHeader("Format - dd/MM/yyyy")
                     Text("Input: \(localDateType3)")
                     Text("Date Output: \(localDateType3.asUTCDate?.description ?? "nil")")
                         .padding(.bottom, StackSpacing.sm)
                     Divider()
 
                     // regular
-                    sectionHeader("Format - yyyy-MM-dd'T'HH:mm:ssZZZ")
+                    SectionHeader("Format - yyyy-MM-dd'T'HH:mm:ssZZZ")
                     Text("Input: \(regularDate)")
                     Text("Date Output: \(regularDate.asUTCDate?.description ?? "nil")")
                         .padding(.bottom, StackSpacing.sm)
                     Divider()
 
                     // isoDateTimeMilliSec
-                    sectionHeader("Format - yyyy-MM-dd'T'HH:mm:ss.SSSSSSSZ")
+                    SectionHeader("Format - yyyy-MM-dd'T'HH:mm:ss.SSSSSSSZ")
                     Text("Input: \(isoDateTimeMilliSec)")
                     Text("Date Output: \(isoDateTimeMilliSec.asUTCDate?.description ?? "nil")")
                         .padding(.bottom, StackSpacing.sm)
                     Divider()
 
                     // birthDateFormat
-                    sectionHeader("Format - yyyy-MM-dd'T'HH:mm:ss")
+                    SectionHeader("Format - yyyy-MM-dd'T'HH:mm:ss")
                     Text("Input: \(birthDateFormat)")
                     Text("Date Output: \(birthDateFormat.asUTCDate?.description ?? "nil")")
                         .padding(.bottom, StackSpacing.sm)
                     Divider()
 
                     // localDate
-                    sectionHeader("Format - yyyy-MM-dd")
+                    SectionHeader("Format - yyyy-MM-dd")
                     Text("Input: \(localDate)")
                     Text("Date Output: \(localDate.asUTCDate?.description ?? "nil")")
                         .padding(.bottom, StackSpacing.sm)
                     Divider()
 
                     // localDateType2
-                    sectionHeader("Format - yyyy/MM/dd")
+                    SectionHeader("Format - yyyy/MM/dd")
                     Text("Input: \(localDateType2)")
                     Text("Date Output: \(localDateType2.asUTCDate?.description ?? "nil")")
                         .padding(.bottom, StackSpacing.sm)
                     Divider()
                     // isoDate
-                    sectionHeader("Format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+                    SectionHeader("Format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
                         
                     Text("Input: \(isoDate)")
                     Text("Date Output: \(isoDate.asUTCDate?.description ?? "nil")")

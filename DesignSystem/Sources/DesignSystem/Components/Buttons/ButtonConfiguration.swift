@@ -25,12 +25,10 @@ public enum ButtonConfigurationStyle {
         }
     }
     var iconColor: Color {
-        switch self {
-        default: AppColor.textPrimary.color
-        }
+        AppColor.textPrimary.color
     }
     var textColor: Color {
-        return AppColor.textPrimary.color
+        AppColor.textPrimary.color
     }
 }
 

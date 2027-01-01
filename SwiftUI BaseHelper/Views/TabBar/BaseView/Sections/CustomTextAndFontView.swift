@@ -14,7 +14,7 @@ struct CustomTextAndFontView: View {
         VStack {
             // TEXT WITH MODIFIERS 
             VStack(alignment: .leading, spacing: StackSpacing.lg) {
-                sectionHeader("Textstyle modifier")
+                SectionHeader("Textstyle modifier")
                 VStack(alignment: .leading) {
                     Text("Hello i am a title!")
                         .textStyle(.title)
@@ -32,7 +32,7 @@ struct CustomTextAndFontView: View {
 
             // CUSTOM FONTS
             VStack(alignment: .leading, spacing: StackSpacing.lg) {
-                sectionHeader("CUSTOM FONTS")
+                SectionHeader("CUSTOM FONTS")
                 VStack(alignment: .leading) {
                     Text("Text open sans bold")
                         .font(Font.openSans(.openSansBold, size: 24))

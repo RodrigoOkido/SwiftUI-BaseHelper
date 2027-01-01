@@ -17,13 +17,13 @@ struct ProgressBarsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
 
-                sectionHeader("Linear")
+                SectionHeader("Linear")
                 ProgressBarView(progress: 0.7)
                 ProgressBarView(progress: 0.4, statusColor: .orange, thickness: .huge)
 
                 Divider()
 
-                sectionHeader("Circular")
+                SectionHeader("Circular")
                 HStack(spacing: 24) {
                     ProgressBarView(progress: 0.7, style: .circular, statusColor: teal, thickness: .giant)
                         .frame(width: 80, height: 80)
@@ -33,7 +33,7 @@ struct ProgressBarsView: View {
 
                 Divider()
 
-                sectionHeader("Arrow Steps")
+                SectionHeader("Arrow Steps")
                 StepProgressBarView(items: [
                     StepItem(label: "Step 1", color: Color(red: 0.33, green: 0.47, blue: 0.18)),
                     StepItem(label: "Step 2", color: Color(red: 0.93, green: 0.89, blue: 0.55)),
@@ -44,7 +44,7 @@ struct ProgressBarsView: View {
 
                 Divider()
 
-                sectionHeader("Indicator Steps")
+                SectionHeader("Indicator Steps")
                 StepProgressBarView(
                     items: [
                         StepItem(label: "NAME", color: teal),

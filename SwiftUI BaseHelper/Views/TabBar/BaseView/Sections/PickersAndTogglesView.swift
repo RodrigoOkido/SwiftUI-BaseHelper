@@ -54,7 +54,7 @@ struct PickersAndTogglesView: View {
     
     private var pickersSectionView: some View {
         VStack(alignment: .leading, spacing: StackSpacing.lg) {
-            sectionHeader("Pickers")
+            SectionHeader("Pickers")
             VStack(alignment: .leading, spacing: StackSpacing.md) {
                 Text("Favorite Color:")
                     .bold()
@@ -94,7 +94,7 @@ struct PickersAndTogglesView: View {
     
     private var datepickerSectionView: some View {
         VStack(alignment: .leading, spacing: StackSpacing.lg) {
-            sectionHeader("Date Pickers")
+            SectionHeader("Date Pickers")
             VStack(alignment: .leading, spacing: StackSpacing.md) {
                 Text("Compact")
                 DatePicker(selection: $birthDate, in: ...Date(), displayedComponents: .date) {
@@ -127,7 +127,7 @@ struct PickersAndTogglesView: View {
     
     private var toggleSectionView: some View {
         VStack(alignment: .leading) {
-            sectionHeader("Toggles")
+            SectionHeader("Toggles")
             VStack {
                 Toggle(isOn: $toggleStatus) {
                     Text("Native Toggle")

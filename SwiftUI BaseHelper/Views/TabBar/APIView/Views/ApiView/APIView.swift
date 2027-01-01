@@ -26,7 +26,6 @@ struct APIView: View {
     @State private var viewModel: APIViewModel
     
     // MARK: - Property Wrappers
-    @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var modelContext
     @Environment(Router<DestinationView>.self) var router: Router<DestinationView>
     @State private var selectedBar: MovieTabMenu = .movieList
